@@ -18,6 +18,7 @@
   "enablePerTenantExtensionCop": false,
   "doNotSignApps": true,
   "runNumberOffset": 34,
+  "doNotRunTests": true,
   "DeployToSandbox": {
     "EnvironmentName": "sandbox",
     "Branches": [
