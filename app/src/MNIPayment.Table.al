@@ -6,14 +6,14 @@ using Microsoft.Sales.History;
 /// <summary>
 /// One MONEI payment link of a posted sales invoice.
 /// </summary>
-table 70500001 "MONEI Payment"
+table 70500001 "MNI Payment"
 {
     Caption = 'MONEI Payment';
     DataClassification = CustomerContent;
     Access = Internal;
     Extensible = false;
-    LookupPageId = "MONEI Payments";
-    DrillDownPageId = "MONEI Payments";
+    LookupPageId = "MNI Payments";
+    DrillDownPageId = "MNI Payments";
 
     fields
     {
@@ -46,7 +46,7 @@ table 70500001 "MONEI Payment"
             Caption = 'Amount';
             AutoFormatType = 1;
         }
-        field(7; Status; Enum "MONEI Payment Status")
+        field(7; Status; Enum "MNI Payment Status")
         {
             Caption = 'Status';
         }

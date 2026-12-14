@@ -9,7 +9,7 @@ using Microsoft.Sales.Receivables;
 using MONEI.Payments;
 using System.TestLibraries.Utilities;
 
-codeunit 70500905 "MONEI Permission Tests"
+codeunit 70500905 "MNI Permission Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;
@@ -21,9 +21,9 @@ codeunit 70500905 "MONEI Permission Tests"
         LibraryERM: Codeunit "Library - ERM";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibraryLowerPermissions: Codeunit "Library - Lower Permissions";
-        MONEIHttpMock: Codeunit "MONEI Http Mock";
-        MONEITestLibrary: Codeunit "MONEI Test Library";
-        MONEIPayments: Codeunit "MONEI Payments";
+        MNIHttpMock: Codeunit "MNI Http Mock";
+        MNITestLibrary: Codeunit "MNI Test Library";
+        MNIPayments: Codeunit "MNI Payments";
         IsInitialized: Boolean;
         ClearingBankAccountNo: Code[20];
         PaymentNos: Code[20];
@@ -33,7 +33,7 @@ codeunit 70500905 "MONEI Permission Tests"
         CreateRouteTok: Label '/payments', Locked = true;
         PaymentRouteTok: Label '/payments/%1', Locked = true;
         FixtureOrderIdTok: Label 'FIX-order', Locked = true;
-        MONEIUserTok: Label 'MONEI USER', Locked = true;
+        MNIUserTok: Label 'MNI USER', Locked = true;
         EDocCoreReadTok: Label 'E-DOC. CORE - READ', Locked = true;
 
     [Test]
@@ -41,8 +41,8 @@ codeunit 70500905 "MONEI Permission Tests"
     procedure MONEIUserGetsLinkAndPostsReceipt()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEISetup: Record "MONEI Setup";
-        MONEIPayment: Record "MONEI Payment";
+        MNISetup: Record "MNI Setup";
+        MNIPayment: Record "MNI Payment";
         CustLedgerEntry: Record "Cust. Ledger Entry";
         Link: Text;
         ModifyError: Text;
@@ -51,33 +51,33 @@ codeunit 70500905 "MONEI Permission Tests"
         // Bug: the app needs SUPER, which AppSource rejects: a user with MONEI User and the standard sales and posting sets cannot make a link or post a receipt.
         Initialize();
         CreatePostedSalesInvoice(SalesInvoiceHeader);
-        MONEIHttpMock.EnqueuePayment(HttpRequestType::POST, CreateRouteTok, 'create', PaymentIdTok, FixtureOrderIdTok, 110, 'PENDING');
+        MNIHttpMock.EnqueuePayment(HttpRequestType::POST, CreateRouteTok, 'create', PaymentIdTok, FixtureOrderIdTok, 110, 'PENDING');
         Commit();
 
         StartMONEIUserPermissions(IsMockStartedHere);
-        Link := MONEIPayments.GetLink(SalesInvoiceHeader);
+        Link := MNIPayments.GetLink(SalesInvoiceHeader);
         Commit();
-        MONEIPayment.SetRange("Payment Id", PaymentIdTok);
-        MONEIPayment.FindFirst();
-        EnqueueGet(MONEIPayment);
-        EnqueueGet(MONEIPayment);
-        MONEIPayments.Sync(MONEIPayment);
+        MNIPayment.SetRange("Payment Id", PaymentIdTok);
+        MNIPayment.FindFirst();
+        EnqueueGet(MNIPayment);
+        EnqueueGet(MNIPayment);
+        MNIPayments.Sync(MNIPayment);
         // Negative control: the lowered set is in force, and MONEI User only reads the setup.
-        MONEISetup.Get();
-        MONEISetup."Link Grace Days" += 1;
-        asserterror MONEISetup.Modify();
+        MNISetup.Get();
+        MNISetup."Link Grace Days" += 1;
+        asserterror MNISetup.Modify();
         ModifyError := GetLastErrorText();
         StopMONEIUserPermissions(IsMockStartedHere);
 
-        Assert.IsTrue(StrPos(ModifyError, MONEISetup.TableCaption()) > 0, StrSubstNo('MONEI User must not modify MONEI Setup. Error: %1', ModifyError));
+        Assert.IsTrue(StrPos(ModifyError, MNISetup.TableCaption()) > 0, StrSubstNo('MONEI User must not modify MONEI Setup. Error: %1', ModifyError));
         Assert.AreEqual(StrSubstNo(LinkTok, PaymentIdTok), Link, 'MONEI User must get the link.');
-        Assert.AreEqual(1, MONEIHttpMock.RequestCount(HttpRequestType::POST, CreateRouteTok), 'Create requests.');
-        Assert.AreEqual(2, MONEIHttpMock.RequestCount(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, PaymentIdTok)), 'GET requests for the payment.');
-        MONEIPayment.Get(MONEIPayment."Entry No.");
-        Assert.IsTrue(MONEIPayment."Receipt Posted",
-            StrSubstNo('MONEI User must post the receipt. Last Error: %1. Review Reason: %2', MONEIPayment."Last Error", MONEIPayment."Review Reason"));
-        Assert.IsFalse(MONEIPayment."Needs Review", StrSubstNo('A posted receipt needs no review. Review Reason: %1', MONEIPayment."Review Reason"));
-        Assert.AreEqual('', MONEIPayment."Last Error", 'Sync must end without an error.');
+        Assert.AreEqual(1, MNIHttpMock.RequestCount(HttpRequestType::POST, CreateRouteTok), 'Create requests.');
+        Assert.AreEqual(2, MNIHttpMock.RequestCount(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, PaymentIdTok)), 'GET requests for the payment.');
+        MNIPayment.Get(MNIPayment."Entry No.");
+        Assert.IsTrue(MNIPayment."Receipt Posted",
+            StrSubstNo('MONEI User must post the receipt. Last Error: %1. Review Reason: %2', MNIPayment."Last Error", MNIPayment."Review Reason"));
+        Assert.IsFalse(MNIPayment."Needs Review", StrSubstNo('A posted receipt needs no review. Review Reason: %1', MNIPayment."Review Reason"));
+        Assert.AreEqual('', MNIPayment."Last Error", 'Sync must end without an error.');
         CustLedgerEntry.SetRange("Customer No.", SalesInvoiceHeader."Bill-to Customer No.");
         CustLedgerEntry.SetRange("Document Type", CustLedgerEntry."Document Type"::Invoice);
         CustLedgerEntry.SetRange("Document No.", SalesInvoiceHeader."No.");
@@ -87,11 +87,11 @@ codeunit 70500905 "MONEI Permission Tests"
 
     local procedure Initialize()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         CompanyInformation: Record "Company Information";
         GeneralLedgerSetup: Record "General Ledger Setup";
     begin
-        MONEIHttpMock.Reset();
+        MNIHttpMock.Reset();
 
         if not IsInitialized then begin
             CompanyInformation.Get();
@@ -111,19 +111,19 @@ codeunit 70500905 "MONEI Permission Tests"
         // Receipts post on today's date, whatever the work date of the test database is.
         LibraryERM.SetAllowPostingFromTo(0D, 0D);
 
-        if not MONEISetup.Get() then begin
-            MONEISetup.Init();
-            MONEISetup.Insert();
+        if not MNISetup.Get() then begin
+            MNISetup.Init();
+            MNISetup.Insert();
         end;
-        MONEISetup.SetAPIKey(TestKeyTok);
+        MNISetup.SetAPIKey(TestKeyTok);
         // Set directly: this test covers permissions, not the checks of Enabled.
-        MONEISetup.Enabled := true;
-        MONEISetup."Always Include on Documents" := true;
-        MONEISetup."Link Grace Days" := 30;
-        MONEISetup."Clearing Account Type" := MONEISetup."Clearing Account Type"::"Bank Account";
-        MONEISetup."Clearing Account No." := ClearingBankAccountNo;
-        MONEISetup."Payment Nos." := PaymentNos;
-        MONEISetup.Modify();
+        MNISetup.Enabled := true;
+        MNISetup."Always Include on Documents" := true;
+        MNISetup."Link Grace Days" := 30;
+        MNISetup."Clearing Account Type" := MNISetup."Clearing Account Type"::"Bank Account";
+        MNISetup."Clearing Account No." := ClearingBankAccountNo;
+        MNISetup."Payment Nos." := PaymentNos;
+        MNISetup.Modify();
 
         Commit();
     end;
@@ -147,10 +147,10 @@ codeunit 70500905 "MONEI Permission Tests"
         SalesInvoiceHeader.Get(LibrarySales.PostSalesDocument(SalesHeader, true, true));
     end;
 
-    local procedure EnqueueGet(MONEIPayment: Record "MONEI Payment")
+    local procedure EnqueueGet(MNIPayment: Record "MNI Payment")
     begin
-        MONEIHttpMock.EnqueuePayment(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, PaymentIdTok), 'get-succeeded',
-            PaymentIdTok, MONEIPayment."Order Id", MONEITestLibrary.ToCents(MONEIPayment.Amount), 'SUCCEEDED');
+        MNIHttpMock.EnqueuePayment(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, PaymentIdTok), 'get-succeeded',
+            PaymentIdTok, MNIPayment."Order Id", MNITestLibrary.ToCents(MNIPayment.Amount), 'SUCCEEDED');
     end;
 
     local procedure StartMONEIUserPermissions(var IsMockStartedHere: Boolean)
@@ -163,7 +163,7 @@ codeunit 70500905 "MONEI Permission Tests"
         LibraryLowerPermissions.AddJournalsPost();
         // E-Document Core reads its table when any journal posts; D365 READ and the full-access sets include this set.
         LibraryLowerPermissions.AddPermissionSet(EDocCoreReadTok);
-        LibraryLowerPermissions.AddPermissionSet(MONEIUserTok);
+        LibraryLowerPermissions.AddPermissionSet(MNIUserTok);
     end;
 
     local procedure StopMONEIUserPermissions(IsMockStartedHere: Boolean)
@@ -177,6 +177,6 @@ codeunit 70500905 "MONEI Permission Tests"
     [HttpClientHandler]
     procedure HttpHandler(Request: TestHttpRequestMessage; var Response: TestHttpResponseMessage): Boolean
     begin
-        exit(MONEIHttpMock.HandleRequest(Request, Response));
+        exit(MNIHttpMock.HandleRequest(Request, Response));
     end;
 }

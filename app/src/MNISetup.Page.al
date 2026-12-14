@@ -1,10 +1,10 @@
 namespace MONEI.Payments;
 
-page 70500000 "MONEI Setup"
+page 70500000 "MNI Setup"
 {
     Caption = 'MONEI Setup';
     PageType = Card;
-    SourceTable = "MONEI Setup";
+    SourceTable = "MNI Setup";
     ApplicationArea = All;
     UsageCategory = Administration;
     InsertAllowed = false;
@@ -101,9 +101,9 @@ page 70500000 "MONEI Setup"
 
                 trigger OnAction()
                 var
-                    MONEISyncJob: Codeunit "MONEI Sync Job";
+                    MNISyncJob: Codeunit "MNI Sync Job";
                 begin
-                    MONEISyncJob.ScheduleSync();
+                    MNISyncJob.ScheduleSync();
                     Message(SyncScheduledMsg);
                 end;
             }

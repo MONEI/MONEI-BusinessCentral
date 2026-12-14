@@ -16,7 +16,7 @@ using System.Utilities;
 /// Invoke-NavContainerCodeunit; the helper page runs the rest. It never calls MONEI Payments: the specs drive
 /// the app only through the web client.
 /// </summary>
-codeunit 70500960 "MONEI E2E Helper"
+codeunit 70500960 "MNI E2E Helper"
 {
     var
         MONEIAppIdTok: Label '6e933e1e-4c39-43a0-8f44-d4c45f689ec8', Locked = true;
@@ -39,12 +39,12 @@ codeunit 70500960 "MONEI E2E Helper"
 
     procedure CreatePostedInvoice(AmountInclVAT: Decimal; CustomerEmail: Text[80]): Text
     var
-        MONEIE2EInvoice: Codeunit "MONEI E2E Invoice";
+        MNIE2EInvoice: Codeunit "MNI E2E Invoice";
     begin
-        MONEIE2EInvoice.SetInvoice(AmountInclVAT, CustomerEmail);
-        if not MONEIE2EInvoice.Run() then
+        MNIE2EInvoice.SetInvoice(AmountInclVAT, CustomerEmail);
+        if not MNIE2EInvoice.Run() then
             exit('Failed: ' + GetLastErrorText());
-        exit('Posted: ' + MONEIE2EInvoice.GetPostedInvoiceNo());
+        exit('Posted: ' + MNIE2EInvoice.GetPostedInvoiceNo());
     end;
 
     /// <summary>
@@ -59,7 +59,7 @@ codeunit 70500960 "MONEI E2E Helper"
         Rows: JsonArray;
         StateText: Text;
     begin
-        // Table 70500001 "MONEI Payment" is internal to MONEI Payments, so the helper reads it through RecordRef.
+        // Table 70500001 "MNI Payment" is internal to MONEI Payments, so the helper reads it through RecordRef.
         MONEIPaymentRef.Open(70500001);
         // Reads default to ReadUncommitted, which would show another session's row before it commits.
         MONEIPaymentRef.ReadIsolation := IsolationLevel::ReadCommitted;

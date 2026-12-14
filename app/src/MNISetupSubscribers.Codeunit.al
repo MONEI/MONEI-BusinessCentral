@@ -3,7 +3,7 @@ namespace MONEI.Payments;
 using System.DataAdministration;
 using System.Environment.Configuration;
 
-codeunit 70500001 "MONEI Setup Subscribers"
+codeunit 70500001 "MNI Setup Subscribers"
 {
     Access = Internal;
 
@@ -20,14 +20,14 @@ codeunit 70500001 "MONEI Setup Subscribers"
     begin
         GuidedExperience.InsertManualSetup(
             SetupTitleTxt, SetupShortTitleTxt, SetupDescriptionTxt, 5, ObjectType::Page,
-            Page::"MONEI Setup", "Manual Setup Category"::Service, SetupKeywordsTxt);
+            Page::"MNI Setup", "Manual Setup Category"::Service, SetupKeywordsTxt);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Environment Cleanup", 'OnClearCompanyConfig', '', false, false)]
     local procedure ClearCompanyConfig(CompanyName: Text; SourceEnv: Enum "Environment Type"; DestinationEnv: Enum "Environment Type")
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
     begin
-        MONEISetup.ClearForEnvironmentCopy();
+        MNISetup.ClearForEnvironmentCopy();
     end;
 }

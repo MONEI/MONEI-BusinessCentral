@@ -10,7 +10,7 @@ using MONEI.Payments;
 using System.TestLibraries.Utilities;
 using System.Threading;
 
-codeunit 70500904 "MONEI Sync Job Tests"
+codeunit 70500904 "MNI Sync Job Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;
@@ -21,9 +21,9 @@ codeunit 70500904 "MONEI Sync Job Tests"
         LibrarySales: Codeunit "Library - Sales";
         LibraryERM: Codeunit "Library - ERM";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
-        MONEIHttpMock: Codeunit "MONEI Http Mock";
-        MONEITestLibrary: Codeunit "MONEI Test Library";
-        MONEIPayments: Codeunit "MONEI Payments";
+        MNIHttpMock: Codeunit "MNI Http Mock";
+        MNITestLibrary: Codeunit "MNI Test Library";
+        MNIPayments: Codeunit "MNI Payments";
         IsInitialized: Boolean;
         ClearingBankAccountNo: Code[20];
         PaymentNos: Code[20];
@@ -39,43 +39,43 @@ codeunit 70500904 "MONEI Sync Job Tests"
     [HandlerFunctions('HttpHandler')]
     procedure FailedPostingDoesNotStopNextRow()
     var
-        BlockedPayment: Record "MONEI Payment";
-        MONEIPayment: Record "MONEI Payment";
+        BlockedPayment: Record "MNI Payment";
+        MNIPayment: Record "MNI Payment";
         Customer: Record Customer;
     begin
         // Bug: one row that cannot post stops the job, so no other receipt is posted.
         Initialize();
         CreateLinkedInvoice(FirstPaymentIdTok, BlockedPayment);
-        CreateLinkedInvoice(SecondPaymentIdTok, MONEIPayment);
+        CreateLinkedInvoice(SecondPaymentIdTok, MNIPayment);
         Customer.Get(BlockedPayment."Customer No.");
         Customer.Blocked := Customer.Blocked::All;
         Customer.Modify();
         // The blocked row is due first, so it runs before the other row.
         SetDue(BlockedPayment, -120);
-        SetDue(MONEIPayment, -60);
+        SetDue(MNIPayment, -60);
         EnqueueGet(BlockedPayment, 'get-succeeded', 'SUCCEEDED');
         EnqueueGet(BlockedPayment, 'get-succeeded', 'SUCCEEDED');
-        EnqueueGet(MONEIPayment, 'get-succeeded', 'SUCCEEDED');
-        EnqueueGet(MONEIPayment, 'get-succeeded', 'SUCCEEDED');
+        EnqueueGet(MNIPayment, 'get-succeeded', 'SUCCEEDED');
+        EnqueueGet(MNIPayment, 'get-succeeded', 'SUCCEEDED');
 
         RunJob();
 
         BlockedPayment.Get(BlockedPayment."Entry No.");
         Assert.IsTrue(BlockedPayment."Needs Review", 'The row of the blocked customer must be flagged.');
         Assert.IsFalse(BlockedPayment."Receipt Posted", 'The blocked customer gets no receipt.');
-        MONEIPayment.Get(MONEIPayment."Entry No.");
-        Assert.IsTrue(MONEIPayment."Receipt Posted", 'The next row must still get its receipt.');
+        MNIPayment.Get(MNIPayment."Entry No.");
+        Assert.IsTrue(MNIPayment."Receipt Posted", 'The next row must still get its receipt.');
         Assert.AreEqual(2, GetCount(FirstPaymentIdTok), 'GET requests for the blocked row.');
         Assert.AreEqual(2, GetCount(SecondPaymentIdTok), 'GET requests for the next row.');
-        Assert.AreEqual(0, MONEIHttpMock.UnmatchedCount(), 'Requests with no queued answer.');
+        Assert.AreEqual(0, MNIHttpMock.UnmatchedCount(), 'Requests with no queued answer.');
     end;
 
     [Test]
     [HandlerFunctions('HttpHandler')]
     procedure NextCheckFollowsLinkAge()
     var
-        OldPayment: Record "MONEI Payment";
-        NewPayment: Record "MONEI Payment";
+        OldPayment: Record "MNI Payment";
+        NewPayment: Record "MNI Payment";
     begin
         // Bug: links older than 7 days are checked every 5 minutes and flood the API, or new links wait an hour for their receipt.
         Initialize();
@@ -92,8 +92,8 @@ codeunit 70500904 "MONEI Sync Job Tests"
 
         OldPayment.Get(OldPayment."Entry No.");
         NewPayment.Get(NewPayment."Entry No.");
-        MONEITestLibrary.AssertNearNowInMinutes(OldPayment."Next Check At", 60, 'A link 8 days old must be checked again in 1 hour.');
-        MONEITestLibrary.AssertNearNowInMinutes(NewPayment."Next Check At", 5, 'A link made today must be checked again in 5 minutes.');
+        MNITestLibrary.AssertNearNowInMinutes(OldPayment."Next Check At", 60, 'A link 8 days old must be checked again in 1 hour.');
+        MNITestLibrary.AssertNearNowInMinutes(NewPayment."Next Check At", 5, 'A link made today must be checked again in 5 minutes.');
         Assert.AreEqual(1, GetCount(FirstPaymentIdTok), 'GET requests for the old row.');
         Assert.AreEqual(1, GetCount(SecondPaymentIdTok), 'GET requests for the new row.');
     end;
@@ -102,35 +102,35 @@ codeunit 70500904 "MONEI Sync Job Tests"
     [HandlerFunctions('HttpHandler')]
     procedure ClearReviewLetsNextJobPostReceipt()
     var
-        MONEIPayment: Record "MONEI Payment";
-        MONEIPaymentsPage: TestPage "MONEI Payments";
+        MNIPayment: Record "MNI Payment";
+        MNIPaymentsPage: TestPage "MNI Payments";
     begin
         // Bug: after the user opens the posting period, a flagged paid row never gets its receipt.
         Initialize();
-        CreateLinkedInvoice(FirstPaymentIdTok, MONEIPayment);
-        SetDue(MONEIPayment, -1);
+        CreateLinkedInvoice(FirstPaymentIdTok, MNIPayment);
+        SetDue(MNIPayment, -1);
         LibraryERM.SetAllowPostingFromTo(Today() + 1, Today() + 30);
-        EnqueueGet(MONEIPayment, 'get-succeeded', 'SUCCEEDED');
-        EnqueueGet(MONEIPayment, 'get-succeeded', 'SUCCEEDED');
+        EnqueueGet(MNIPayment, 'get-succeeded', 'SUCCEEDED');
+        EnqueueGet(MNIPayment, 'get-succeeded', 'SUCCEEDED');
         RunJob();
-        MONEIPayment.Get(MONEIPayment."Entry No.");
-        Assert.IsTrue(MONEIPayment."Needs Review", 'Precondition: the failed posting must flag the row.');
-        Assert.AreEqual(MONEIPayment.Status::Succeeded, MONEIPayment.Status, 'Precondition: the row must be paid.');
+        MNIPayment.Get(MNIPayment."Entry No.");
+        Assert.IsTrue(MNIPayment."Needs Review", 'Precondition: the failed posting must flag the row.');
+        Assert.AreEqual(MNIPayment.Status::Succeeded, MNIPayment.Status, 'Precondition: the row must be paid.');
 
         LibraryERM.SetAllowPostingFromTo(0D, 0D);
         Commit();
-        MONEIPaymentsPage.OpenView();
-        MONEIPaymentsPage.GoToRecord(MONEIPayment);
-        MONEIPaymentsPage.ClearReview.Invoke();
-        MONEIPaymentsPage.Close();
-        EnqueueGet(MONEIPayment, 'get-succeeded', 'SUCCEEDED');
-        EnqueueGet(MONEIPayment, 'get-succeeded', 'SUCCEEDED');
+        MNIPaymentsPage.OpenView();
+        MNIPaymentsPage.GoToRecord(MNIPayment);
+        MNIPaymentsPage.ClearReview.Invoke();
+        MNIPaymentsPage.Close();
+        EnqueueGet(MNIPayment, 'get-succeeded', 'SUCCEEDED');
+        EnqueueGet(MNIPayment, 'get-succeeded', 'SUCCEEDED');
 
         RunJob();
 
-        MONEIPayment.Get(MONEIPayment."Entry No.");
-        Assert.IsTrue(MONEIPayment."Receipt Posted", 'The job after Clear review must post the receipt.');
-        Assert.IsFalse(MONEIPayment."Needs Review", 'The posted row needs no review.');
+        MNIPayment.Get(MNIPayment."Entry No.");
+        Assert.IsTrue(MNIPayment."Receipt Posted", 'The job after Clear review must post the receipt.');
+        Assert.IsFalse(MNIPayment."Needs Review", 'The posted row needs no review.');
         Assert.AreEqual(4, GetCount(FirstPaymentIdTok), 'GET requests for the row.');
     end;
 
@@ -138,15 +138,15 @@ codeunit 70500904 "MONEI Sync Job Tests"
     [HandlerFunctions('HttpHandler')]
     procedure OtherModeRowIsNotPolled()
     var
-        MONEISetup: Record "MONEI Setup";
-        TestModePayment: Record "MONEI Payment";
-        LivePayment: Record "MONEI Payment";
+        MNISetup: Record "MNI Setup";
+        TestModePayment: Record "MNI Payment";
+        LivePayment: Record "MNI Payment";
     begin
         // Bug: after a switch to the live key, the job reads test payments with it, gets 404 and closes them.
         Initialize();
         CreateLinkedInvoice(FirstPaymentIdTok, TestModePayment);
-        MONEISetup.Get();
-        MONEISetup.SetAPIKey(LiveKeyTok);
+        MNISetup.Get();
+        MNISetup.SetAPIKey(LiveKeyTok);
         CreateLiveLinkedInvoice(SecondPaymentIdTok, LivePayment);
         SetDue(TestModePayment, -1);
         SetDue(LivePayment, -1);
@@ -156,7 +156,7 @@ codeunit 70500904 "MONEI Sync Job Tests"
 
         Assert.AreEqual(0, GetCount(FirstPaymentIdTok), 'The test-mode row must not be read with the live key.');
         Assert.AreEqual(1, GetCount(SecondPaymentIdTok), 'The live row must be read.');
-        Assert.AreEqual(0, MONEIHttpMock.UnmatchedCount(), 'Requests with no queued answer.');
+        Assert.AreEqual(0, MNIHttpMock.UnmatchedCount(), 'Requests with no queued answer.');
         TestModePayment.Get(TestModePayment."Entry No.");
         Assert.AreEqual(TestModePayment.Status::Pending, TestModePayment.Status, 'The test-mode row must stay as it was.');
         Assert.IsFalse(TestModePayment."Needs Review", 'The test-mode row must not be flagged.');
@@ -166,26 +166,26 @@ codeunit 70500904 "MONEI Sync Job Tests"
     [HandlerFunctions('HttpHandler')]
     procedure RowDueLaterIsSkippedByJobAndCheckedByCheckNow()
     var
-        MONEIPayment: Record "MONEI Payment";
-        MONEIPaymentsPage: TestPage "MONEI Payments";
+        MNIPayment: Record "MNI Payment";
+        MNIPaymentsPage: TestPage "MNI Payments";
     begin
         // Bug: the job polls rows before they are due, or Check now waits for Next Check At and does nothing.
         Initialize();
-        CreateLinkedInvoice(FirstPaymentIdTok, MONEIPayment);
-        SetDue(MONEIPayment, 30);
+        CreateLinkedInvoice(FirstPaymentIdTok, MNIPayment);
+        SetDue(MNIPayment, 30);
 
         RunJob();
         Assert.AreEqual(0, GetCount(FirstPaymentIdTok), 'The job must skip a row that is not due.');
 
-        EnqueueGet(MONEIPayment, 'get-expired', 'EXPIRED');
+        EnqueueGet(MNIPayment, 'get-expired', 'EXPIRED');
         Commit();
-        MONEIPaymentsPage.OpenView();
-        MONEIPaymentsPage.CheckNow.Invoke();
-        MONEIPaymentsPage.Close();
+        MNIPaymentsPage.OpenView();
+        MNIPaymentsPage.CheckNow.Invoke();
+        MNIPaymentsPage.Close();
 
         Assert.AreEqual(1, GetCount(FirstPaymentIdTok), 'Check now must read the row.');
-        MONEIPayment.Get(MONEIPayment."Entry No.");
-        Assert.AreEqual(MONEIPayment.Status::Expired, MONEIPayment.Status, 'Check now must store the status from MONEI.');
+        MNIPayment.Get(MNIPayment."Entry No.");
+        Assert.AreEqual(MNIPayment.Status::Expired, MNIPayment.Status, 'Check now must store the status from MONEI.');
     end;
 
     [Test]
@@ -193,21 +193,21 @@ codeunit 70500904 "MONEI Sync Job Tests"
     procedure ScheduleSyncMakesOneEntryEvery5Minutes()
     var
         JobQueueEntry: Record "Job Queue Entry";
-        MONEIJobQueueMock: Codeunit "MONEI Job Queue Mock";
-        MONEISetupPage: TestPage "MONEI Setup";
+        MNIJobQueueMock: Codeunit "MNI Job Queue Mock";
+        MNISetupPage: TestPage "MNI Setup";
     begin
         // Bug: the job runs only from 08:00 or once a day, or each click adds another entry that polls the same rows,
         // or after one job error Schedule sync does nothing and receipts stop.
         Initialize();
         JobQueueEntry.SetRange("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
-        JobQueueEntry.SetRange("Object ID to Run", Codeunit::"MONEI Sync Job");
+        JobQueueEntry.SetRange("Object ID to Run", Codeunit::"MNI Sync Job");
         JobQueueEntry.DeleteAll();
-        BindSubscription(MONEIJobQueueMock);
+        BindSubscription(MNIJobQueueMock);
 
-        MONEISetupPage.OpenEdit();
-        MONEISetupPage.ScheduleSync.Invoke();
-        MONEISetupPage.ScheduleSync.Invoke();
-        MONEISetupPage.Close();
+        MNISetupPage.OpenEdit();
+        MNISetupPage.ScheduleSync.Invoke();
+        MNISetupPage.ScheduleSync.Invoke();
+        MNISetupPage.Close();
 
         Assert.AreEqual(1, JobQueueEntry.Count(), 'Two clicks must leave one job queue entry.');
         JobQueueEntry.FindFirst();
@@ -218,9 +218,9 @@ codeunit 70500904 "MONEI Sync Job Tests"
 
         JobQueueEntry.Status := JobQueueEntry.Status::Error;
         JobQueueEntry.Modify();
-        MONEISetupPage.OpenEdit();
-        MONEISetupPage.ScheduleSync.Invoke();
-        MONEISetupPage.Close();
+        MNISetupPage.OpenEdit();
+        MNISetupPage.ScheduleSync.Invoke();
+        MNISetupPage.Close();
 
         Assert.AreEqual(1, JobQueueEntry.Count(), 'A restart must not add an entry.');
         JobQueueEntry.FindFirst();
@@ -231,29 +231,29 @@ codeunit 70500904 "MONEI Sync Job Tests"
     [HandlerFunctions('HttpHandler')]
     procedure JobPostsReceiptWhileDisabledUntilKeyIsCleared()
     var
-        MONEISetup: Record "MONEI Setup";
-        MONEIPayment: Record "MONEI Payment";
-        OtherPayment: Record "MONEI Payment";
+        MNISetup: Record "MNI Setup";
+        MNIPayment: Record "MNI Payment";
+        OtherPayment: Record "MNI Payment";
     begin
         // Bug: links already sent stop posting receipts after the merchant turns MONEI off, or Clear API Key does not stop the polling.
         Initialize();
-        CreateLinkedInvoice(FirstPaymentIdTok, MONEIPayment);
+        CreateLinkedInvoice(FirstPaymentIdTok, MNIPayment);
         CreateLinkedInvoice(SecondPaymentIdTok, OtherPayment);
-        MONEISetup.Get();
-        MONEISetup.Enabled := false;
-        MONEISetup.Modify();
-        SetDue(MONEIPayment, -1);
+        MNISetup.Get();
+        MNISetup.Enabled := false;
+        MNISetup.Modify();
+        SetDue(MNIPayment, -1);
         SetDue(OtherPayment, 30);
-        EnqueueGet(MONEIPayment, 'get-succeeded', 'SUCCEEDED');
-        EnqueueGet(MONEIPayment, 'get-succeeded', 'SUCCEEDED');
+        EnqueueGet(MNIPayment, 'get-succeeded', 'SUCCEEDED');
+        EnqueueGet(MNIPayment, 'get-succeeded', 'SUCCEEDED');
 
         RunJob();
 
-        MONEIPayment.Get(MONEIPayment."Entry No.");
-        Assert.IsTrue(MONEIPayment."Receipt Posted", 'A paid link must get its receipt while MONEI is turned off.');
+        MNIPayment.Get(MNIPayment."Entry No.");
+        Assert.IsTrue(MNIPayment."Receipt Posted", 'A paid link must get its receipt while MONEI is turned off.');
 
-        MONEISetup.Get();
-        MONEISetup.ClearAPIKey();
+        MNISetup.Get();
+        MNISetup.ClearAPIKey();
         SetDue(OtherPayment, -1);
 
         RunJob();
@@ -265,14 +265,14 @@ codeunit 70500904 "MONEI Sync Job Tests"
 
     local procedure Initialize()
     var
-        MONEISetup: Record "MONEI Setup";
-        MONEIPayment: Record "MONEI Payment";
+        MNISetup: Record "MNI Setup";
+        MNIPayment: Record "MNI Payment";
         CompanyInformation: Record "Company Information";
         GeneralLedgerSetup: Record "General Ledger Setup";
     begin
-        MONEIHttpMock.Reset();
+        MNIHttpMock.Reset();
         // The job reads the whole table, and other test codeunits commit their rows.
-        MONEIPayment.DeleteAll();
+        MNIPayment.DeleteAll();
 
         if not IsInitialized then begin
             CompanyInformation.Get();
@@ -292,40 +292,40 @@ codeunit 70500904 "MONEI Sync Job Tests"
         // Receipts post on today's date, whatever the work date of the test database is.
         LibraryERM.SetAllowPostingFromTo(0D, 0D);
 
-        if not MONEISetup.Get() then begin
-            MONEISetup.Init();
-            MONEISetup.Insert();
+        if not MNISetup.Get() then begin
+            MNISetup.Init();
+            MNISetup.Insert();
         end;
-        MONEISetup.SetAPIKey(TestKeyTok);
+        MNISetup.SetAPIKey(TestKeyTok);
         // Set directly: these tests cover the job, not the checks of Enabled.
-        MONEISetup.Enabled := true;
-        MONEISetup."Always Include on Documents" := true;
-        MONEISetup."Link Grace Days" := 30;
-        MONEISetup."Clearing Account Type" := MONEISetup."Clearing Account Type"::"Bank Account";
-        MONEISetup."Clearing Account No." := ClearingBankAccountNo;
-        MONEISetup."Payment Nos." := PaymentNos;
-        MONEISetup.Modify();
+        MNISetup.Enabled := true;
+        MNISetup."Always Include on Documents" := true;
+        MNISetup."Link Grace Days" := 30;
+        MNISetup."Clearing Account Type" := MNISetup."Clearing Account Type"::"Bank Account";
+        MNISetup."Clearing Account No." := ClearingBankAccountNo;
+        MNISetup."Payment Nos." := PaymentNos;
+        MNISetup.Modify();
 
         Commit();
     end;
 
     // The row comes from GetLink, as in real use, so its order ID, amount and customer are the real ones.
-    local procedure CreateLinkedInvoice(PaymentId: Text; var MONEIPayment: Record "MONEI Payment")
+    local procedure CreateLinkedInvoice(PaymentId: Text; var MNIPayment: Record "MNI Payment")
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
     begin
         PostInvoice(SalesInvoiceHeader);
-        MONEIHttpMock.EnqueuePayment(HttpRequestType::POST, CreateRouteTok, 'create', PaymentId, FixtureOrderIdTok, 110, 'PENDING');
-        FinishLink(SalesInvoiceHeader, PaymentId, MONEIPayment);
+        MNIHttpMock.EnqueuePayment(HttpRequestType::POST, CreateRouteTok, 'create', PaymentId, FixtureOrderIdTok, 110, 'PENDING');
+        FinishLink(SalesInvoiceHeader, PaymentId, MNIPayment);
     end;
 
-    local procedure CreateLiveLinkedInvoice(PaymentId: Text; var MONEIPayment: Record "MONEI Payment")
+    local procedure CreateLiveLinkedInvoice(PaymentId: Text; var MNIPayment: Record "MNI Payment")
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
     begin
         PostInvoice(SalesInvoiceHeader);
-        MONEIHttpMock.EnqueueLivePayment(HttpRequestType::POST, CreateRouteTok, 'create', PaymentId, FixtureOrderIdTok, 110, 'PENDING');
-        FinishLink(SalesInvoiceHeader, PaymentId, MONEIPayment);
+        MNIHttpMock.EnqueueLivePayment(HttpRequestType::POST, CreateRouteTok, 'create', PaymentId, FixtureOrderIdTok, 110, 'PENDING');
+        FinishLink(SalesInvoiceHeader, PaymentId, MNIPayment);
     end;
 
     local procedure PostInvoice(var SalesInvoiceHeader: Record "Sales Invoice Header")
@@ -347,20 +347,20 @@ codeunit 70500904 "MONEI Sync Job Tests"
         SalesInvoiceHeader.Get(LibrarySales.PostSalesDocument(SalesHeader, true, true));
     end;
 
-    local procedure FinishLink(SalesInvoiceHeader: Record "Sales Invoice Header"; PaymentId: Text; var MONEIPayment: Record "MONEI Payment")
+    local procedure FinishLink(SalesInvoiceHeader: Record "Sales Invoice Header"; PaymentId: Text; var MNIPayment: Record "MNI Payment")
     begin
-        Assert.AreNotEqual('', MONEIPayments.GetLink(SalesInvoiceHeader), 'Precondition: the first render must create the link.');
-        MONEIHttpMock.Reset();
-        MONEIPayment.SetRange("Payment Id", PaymentId);
-        MONEIPayment.SetRange("Invoice No.", SalesInvoiceHeader."No.");
-        MONEIPayment.FindFirst();
+        Assert.AreNotEqual('', MNIPayments.GetLink(SalesInvoiceHeader), 'Precondition: the first render must create the link.');
+        MNIHttpMock.Reset();
+        MNIPayment.SetRange("Payment Id", PaymentId);
+        MNIPayment.SetRange("Invoice No.", SalesInvoiceHeader."No.");
+        MNIPayment.FindFirst();
     end;
 
-    local procedure SetDue(var MONEIPayment: Record "MONEI Payment"; MinutesFromNow: Integer)
+    local procedure SetDue(var MNIPayment: Record "MNI Payment"; MinutesFromNow: Integer)
     begin
-        MONEIPayment.Get(MONEIPayment."Entry No.");
-        MONEIPayment."Next Check At" := CurrentDateTime() + MinutesFromNow * 60000;
-        MONEIPayment.Modify();
+        MNIPayment.Get(MNIPayment."Entry No.");
+        MNIPayment."Next Check At" := CurrentDateTime() + MinutesFromNow * 60000;
+        MNIPayment.Modify();
     end;
 
     local procedure RunJob()
@@ -369,24 +369,24 @@ codeunit 70500904 "MONEI Sync Job Tests"
     begin
         // The job runs in its own session, never inside a write transaction.
         Commit();
-        Codeunit.Run(Codeunit::"MONEI Sync Job", JobQueueEntry);
+        Codeunit.Run(Codeunit::"MNI Sync Job", JobQueueEntry);
     end;
 
-    local procedure EnqueueGet(MONEIPayment: Record "MONEI Payment"; FixtureName: Text; Status: Text)
+    local procedure EnqueueGet(MNIPayment: Record "MNI Payment"; FixtureName: Text; Status: Text)
     begin
-        MONEIHttpMock.EnqueuePayment(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, MONEIPayment."Payment Id"), FixtureName,
-            MONEIPayment."Payment Id", MONEIPayment."Order Id", MONEIPayments.ToMinorUnits(MONEIPayment.Amount), Status);
+        MNIHttpMock.EnqueuePayment(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, MNIPayment."Payment Id"), FixtureName,
+            MNIPayment."Payment Id", MNIPayment."Order Id", MNIPayments.ToMinorUnits(MNIPayment.Amount), Status);
     end;
 
     local procedure GetCount(PaymentId: Text): Integer
     begin
-        exit(MONEIHttpMock.RequestCount(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, PaymentId)));
+        exit(MNIHttpMock.RequestCount(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, PaymentId)));
     end;
 
     [HttpClientHandler]
     procedure HttpHandler(Request: TestHttpRequestMessage; var Response: TestHttpResponseMessage): Boolean
     begin
-        exit(MONEIHttpMock.HandleRequest(Request, Response));
+        exit(MNIHttpMock.HandleRequest(Request, Response));
     end;
 
     [MessageHandler]

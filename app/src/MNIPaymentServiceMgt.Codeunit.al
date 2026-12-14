@@ -7,7 +7,7 @@ using System.Globalization;
 /// <summary>
 /// Registers MONEI in Business Central's Payment Services and puts the MONEI payment link on posted sales invoices.
 /// </summary>
-codeunit 70500002 "MONEI Payment Service Mgt."
+codeunit 70500002 "MNI Payment Service Mgt."
 {
     Access = Internal;
     TableNo = "Payment Reporting Argument";
@@ -22,7 +22,7 @@ codeunit 70500002 "MONEI Payment Service Mgt."
     trigger OnRun()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayments: Codeunit "MONEI Payments";
+        MNIPayments: Codeunit "MNI Payments";
         DocumentRecordRef: RecordRef;
         Link: Text;
     begin
@@ -33,7 +33,7 @@ codeunit 70500002 "MONEI Payment Service Mgt."
             exit;
         DocumentRecordRef.SetTable(SalesInvoiceHeader);
 
-        Link := MONEIPayments.GetLink(SalesInvoiceHeader);
+        Link := MNIPayments.GetLink(SalesInvoiceHeader);
         if Link = '' then
             exit;
         if not Rec.TrySetTargetURL(Link) then
@@ -68,36 +68,36 @@ codeunit 70500002 "MONEI Payment Service Mgt."
     [EventSubscriber(ObjectType::Table, Database::"Payment Service Setup", 'OnRegisterPaymentServices', '', false, false)]
     local procedure RegisterPaymentService(var PaymentServiceSetup: Record "Payment Service Setup")
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
     begin
         // Page 1060 Payment Services allows delete, which deletes the MONEI Setup record.
-        if not MONEISetup.Get() then
+        if not MNISetup.Get() then
             exit;
 
         // Available is never set here: BaseApp's LoadSet only sets it to true, so a preset value puts MONEI on every invoice.
-        InitPaymentServiceSetup(PaymentServiceSetup, MONEISetup);
-        PaymentServiceSetup."Setup Page ID" := Page::"MONEI Setup";
+        InitPaymentServiceSetup(PaymentServiceSetup, MNISetup);
+        PaymentServiceSetup."Setup Page ID" := Page::"MNI Setup";
         PaymentServiceSetup."Terms of Service" := TermsOfServiceUrlTok;
-        PaymentServiceSetup.Enabled := MONEISetup.Enabled;
-        PaymentServiceSetup."Always Include on Documents" := MONEISetup."Always Include on Documents";
+        PaymentServiceSetup.Enabled := MNISetup.Enabled;
+        PaymentServiceSetup."Always Include on Documents" := MNISetup."Always Include on Documents";
         PaymentServiceSetup.Insert(true);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Payment Service Setup", 'OnRegisterPaymentServiceProviders', '', false, false)]
     local procedure RegisterPaymentServiceProvider(var PaymentServiceSetup: Record "Payment Service Setup")
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
     begin
-        InitPaymentServiceSetup(PaymentServiceSetup, MONEISetup);
+        InitPaymentServiceSetup(PaymentServiceSetup, MNISetup);
         PaymentServiceSetup.Insert(true);
     end;
 
-    local procedure InitPaymentServiceSetup(var PaymentServiceSetup: Record "Payment Service Setup"; MONEISetup: Record "MONEI Setup")
+    local procedure InitPaymentServiceSetup(var PaymentServiceSetup: Record "Payment Service Setup"; MNISetup: Record "MNI Setup")
     begin
         Clear(PaymentServiceSetup);
-        PaymentServiceSetup."Setup Record ID" := MONEISetup.RecordId();
+        PaymentServiceSetup."Setup Record ID" := MNISetup.RecordId();
         PaymentServiceSetup.AssignPrimaryKey(PaymentServiceSetup);
-        PaymentServiceSetup."Management Codeunit ID" := Codeunit::"MONEI Payment Service Mgt.";
+        PaymentServiceSetup."Management Codeunit ID" := Codeunit::"MNI Payment Service Mgt.";
         PaymentServiceSetup.Name := ServiceNameTxt;
         PaymentServiceSetup.Description := ServiceDescriptionTxt;
     end;
@@ -105,16 +105,16 @@ codeunit 70500002 "MONEI Payment Service Mgt."
     [EventSubscriber(ObjectType::Table, Database::"Payment Service Setup", 'OnCreatePaymentService', '', false, false)]
     local procedure CreatePaymentService(var PaymentServiceSetup: Record "Payment Service Setup")
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
     begin
-        if PaymentServiceSetup."Management Codeunit ID" <> Codeunit::"MONEI Payment Service Mgt." then
+        if PaymentServiceSetup."Management Codeunit ID" <> Codeunit::"MNI Payment Service Mgt." then
             exit;
 
-        if not MONEISetup.Get() then begin
-            MONEISetup.Init();
-            MONEISetup.Insert();
+        if not MNISetup.Get() then begin
+            MNISetup.Init();
+            MNISetup.Insert();
         end;
         Commit();
-        Page.RunModal(Page::"MONEI Setup", MONEISetup);
+        Page.RunModal(Page::"MNI Setup", MNISetup);
     end;
 }

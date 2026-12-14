@@ -6,7 +6,7 @@ using System.Threading;
 /// Stops job queue entries from creating real scheduled tasks in the test container, and marks them as scheduled.
 /// Bind it with BindSubscription.
 /// </summary>
-codeunit 70500951 "MONEI Job Queue Mock"
+codeunit 70500951 "MNI Job Queue Mock"
 {
     EventSubscriberInstance = Manual;
 

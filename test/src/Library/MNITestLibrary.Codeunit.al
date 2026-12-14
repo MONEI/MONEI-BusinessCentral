@@ -7,7 +7,7 @@ using System.TestLibraries.Utilities;
 /// <summary>
 /// Helpers that several test codeunits share.
 /// </summary>
-codeunit 70500952 "MONEI Test Library"
+codeunit 70500952 "MNI Test Library"
 {
     var
         Assert: Codeunit "Library Assert";

@@ -12,7 +12,7 @@ using System.IO;
 using System.TestLibraries.Utilities;
 using System.Utilities;
 
-codeunit 70500901 "MONEI Payment Service Tests"
+codeunit 70500901 "MNI Payment Service Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;
@@ -45,7 +45,7 @@ codeunit 70500901 "MONEI Payment Service Tests"
     procedure SetWithoutMONEIGetsNoMONEIReportingArgument()
     var
         Customer: Record Customer;
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         SalesHeader: Record "Sales Header";
         TempPaymentServiceSetup: Record "Payment Service Setup" temporary;
         TempPaymentReportingArgument: Record "Payment Reporting Argument" temporary;
@@ -53,20 +53,20 @@ codeunit 70500901 "MONEI Payment Service Tests"
         // Bug: Available pre-set in the subscriber leaks MONEI onto invoices whose set holds only another service.
         // The set holds another record, not an empty set: BaseApp resets Available for an empty set, which hides the bug.
         Initialize();
-        MONEISetup.Get();
+        MNISetup.Get();
         LibrarySales.CreateCustomer(Customer);
 
         SalesHeader."Payment Service Set ID" := SaveSetOf(Customer.RecordId());
         TempPaymentServiceSetup.CreateReportingArgs(TempPaymentReportingArgument, SalesHeader);
 
-        TempPaymentReportingArgument.SetRange("Setup Record ID", MONEISetup.RecordId());
+        TempPaymentReportingArgument.SetRange("Setup Record ID", MNISetup.RecordId());
         Assert.IsTrue(TempPaymentReportingArgument.IsEmpty(), 'An invoice whose set holds only another service must not get a MONEI link.');
 
         // Positive control: the same document with MONEI in its set gets the argument row.
-        SalesHeader."Payment Service Set ID" := SaveSetOf(MONEISetup.RecordId());
+        SalesHeader."Payment Service Set ID" := SaveSetOf(MNISetup.RecordId());
         TempPaymentServiceSetup.CreateReportingArgs(TempPaymentReportingArgument, SalesHeader);
 
-        TempPaymentReportingArgument.SetRange("Setup Record ID", MONEISetup.RecordId());
+        TempPaymentReportingArgument.SetRange("Setup Record ID", MNISetup.RecordId());
         Assert.IsFalse(TempPaymentReportingArgument.IsEmpty(), 'An invoice whose set holds MONEI must get a MONEI link.');
     end;
 
@@ -74,18 +74,18 @@ codeunit 70500901 "MONEI Payment Service Tests"
     [HandlerFunctions('ConfirmYesHandler')]
     procedure AlwaysIncludeAddsMONEIToOpenSalesInvoice()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         SalesHeader: Record "Sales Header";
     begin
         // Bug: invoices created before the toggle never get the link.
         Initialize();
-        MONEISetup.Get();
-        MONEISetup."Always Include on Documents" := false;
-        MONEISetup.Modify();
+        MNISetup.Get();
+        MNISetup."Always Include on Documents" := false;
+        MNISetup.Modify();
         CreateSalesInvoice(SalesHeader);
         Assert.IsFalse(SetHoldsMONEI(SalesHeader."Payment Service Set ID"), 'Precondition: the invoice must not hold MONEI yet.');
 
-        MONEISetup.Validate("Always Include on Documents", true);
+        MNISetup.Validate("Always Include on Documents", true);
 
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
         Assert.IsTrue(SetHoldsMONEI(SalesHeader."Payment Service Set ID"), 'Turning on Always Include on Documents must add MONEI to open sales invoices.');
@@ -95,7 +95,7 @@ codeunit 70500901 "MONEI Payment Service Tests"
     [HandlerFunctions('ConfirmYesHandler')]
     procedure EnableAfterAlwaysIncludeAddsMONEIToOpenSalesInvoice()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         SalesHeader: Record "Sales Header";
         BankAccount: Record "Bank Account";
         NoSeries: Record "No. Series";
@@ -112,20 +112,20 @@ codeunit 70500901 "MONEI Payment Service Tests"
             NoSeries.Code := 'MONEITEST';
             NoSeries.Insert();
         end;
-        MONEISetup.Get();
-        MONEISetup.SetAPIKey(TestKeyTok);
-        MONEISetup.Enabled := false;
-        MONEISetup."Always Include on Documents" := true;
-        MONEISetup."Clearing Account Type" := MONEISetup."Clearing Account Type"::"Bank Account";
-        MONEISetup."Clearing Account No." := BankAccount."No.";
-        MONEISetup."Payment Nos." := NoSeries.Code;
-        MONEISetup.Modify();
+        MNISetup.Get();
+        MNISetup.SetAPIKey(TestKeyTok);
+        MNISetup.Enabled := false;
+        MNISetup."Always Include on Documents" := true;
+        MNISetup."Clearing Account Type" := MNISetup."Clearing Account Type"::"Bank Account";
+        MNISetup."Clearing Account No." := BankAccount."No.";
+        MNISetup."Payment Nos." := NoSeries.Code;
+        MNISetup.Modify();
         CreateSalesInvoice(SalesHeader);
         SalesHeader.SetDefaultPaymentServices();
         SalesHeader.Modify();
         Assert.IsFalse(SetHoldsMONEI(SalesHeader."Payment Service Set ID"), 'Precondition: a disabled MONEI must not be added to the invoice.');
 
-        MONEISetup.Validate(Enabled, true);
+        MNISetup.Validate(Enabled, true);
 
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
         Assert.IsTrue(SetHoldsMONEI(SalesHeader."Payment Service Set ID"), 'Turning on Enabled must add MONEI to open sales invoices when Always Include is on.');
@@ -134,17 +134,17 @@ codeunit 70500901 "MONEI Payment Service Tests"
     [Test]
     procedure DeletedSetupDoesNotBreakNewSalesInvoice()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         SalesInvoice: TestPage "Sales Invoice";
     begin
         // Bug: one admin delete on page 1060 breaks sales document creation for every user, and leaves the key behind.
         Initialize();
-        MONEISetup.Get();
-        MONEISetup.SetAPIKey(TestKeyTok);
+        MNISetup.Get();
+        MNISetup.SetAPIKey(TestKeyTok);
 
-        MONEISetup.Delete(true);
+        MNISetup.Delete(true);
 
-        Assert.IsFalse(MONEISetup.HasAPIKey(), 'Deleting MONEI Setup must delete the API key.');
+        Assert.IsFalse(MNISetup.HasAPIKey(), 'Deleting MONEI Setup must delete the API key.');
         SalesInvoice.OpenNew();
         Assert.IsFalse(ListHoldsMONEI(SalesInvoice.SelectedPayments.Value()), 'MONEI must not be offered without its setup record.');
         SalesInvoice.Close();
@@ -154,7 +154,7 @@ codeunit 70500901 "MONEI Payment Service Tests"
     [Test]
     procedure TeamMemberCreatesQuoteAndPrintsInvoice()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         SalesInvoiceHeader: Record "Sales Invoice Header";
         SalesQuote: TestPage "Sales Quote";
         IsMockStartedHere: Boolean;
@@ -177,9 +177,9 @@ codeunit 70500901 "MONEI Payment Service Tests"
         SaveInvoiceAsPdf(SalesInvoiceHeader);
 
         // Negative control: the lowered set is in force.
-        MONEISetup.Get();
-        MONEISetup."Link Grace Days" += 1;
-        asserterror MONEISetup.Modify();
+        MNISetup.Get();
+        MNISetup."Link Grace Days" += 1;
+        asserterror MNISetup.Modify();
         Assert.IsTrue(StrPos(GetLastErrorText(), 'MONEI Setup') > 0, StrSubstNo('A team member must not modify MONEI Setup. Error: %1', GetLastErrorText()));
 
         if IsMockStartedHere then
@@ -188,19 +188,19 @@ codeunit 70500901 "MONEI Payment Service Tests"
 
     local procedure Initialize()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         CompanyInformation: Record "Company Information";
     begin
-        if not MONEISetup.Get() then begin
-            MONEISetup.Init();
-            MONEISetup.Insert();
+        if not MNISetup.Get() then begin
+            MNISetup.Init();
+            MNISetup.Insert();
         end;
         // No key: these tests cover the registration, and a render must not call MONEI.
-        MONEISetup.ClearAPIKey();
+        MNISetup.ClearAPIKey();
         // Set directly: these tests cover the registration, not the checks of Enabled.
-        MONEISetup.Enabled := true;
-        MONEISetup."Always Include on Documents" := true;
-        MONEISetup.Modify();
+        MNISetup.Enabled := true;
+        MNISetup."Always Include on Documents" := true;
+        MNISetup.Modify();
 
         if not IsInitialized then begin
             CompanyInformation.Get();
@@ -267,13 +267,13 @@ codeunit 70500901 "MONEI Payment Service Tests"
 
     local procedure SetHoldsMONEI(SetID: Integer): Boolean
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         TempRecordSetBuffer: Record "Record Set Buffer" temporary;
         RecordSetManagement: Codeunit "Record Set Management";
     begin
-        MONEISetup.Get();
+        MNISetup.Get();
         RecordSetManagement.GetSet(TempRecordSetBuffer, SetID);
-        TempRecordSetBuffer.SetRange("Value RecordID", MONEISetup.RecordId());
+        TempRecordSetBuffer.SetRange("Value RecordID", MNISetup.RecordId());
         exit(not TempRecordSetBuffer.IsEmpty());
     end;
 

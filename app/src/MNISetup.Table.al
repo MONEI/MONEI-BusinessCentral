@@ -5,7 +5,7 @@ using Microsoft.Finance.GeneralLedger.Account;
 using Microsoft.Foundation.NoSeries;
 using Microsoft.Sales.Document;
 
-table 70500000 "MONEI Setup"
+table 70500000 "MNI Setup"
 {
     Caption = 'MONEI Setup';
     DataClassification = CustomerContent;

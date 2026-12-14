@@ -1,6 +1,6 @@
 namespace MONEI.Payments.E2E;
 
-page 70500960 "MONEI E2E Helper"
+page 70500960 "MNI E2E Helper"
 {
     Caption = 'MONEI E2E Helper';
     PageType = Card;
@@ -54,9 +54,9 @@ page 70500960 "MONEI E2E Helper"
 
                 trigger OnAction()
                 var
-                    MONEIE2EHelper: Codeunit "MONEI E2E Helper";
+                    MNIE2EHelper: Codeunit "MNI E2E Helper";
                 begin
-                    LastResult := MONEIE2EHelper.CreatePostedInvoice(AmountCents / 100, CustomerEmail);
+                    LastResult := MNIE2EHelper.CreatePostedInvoice(AmountCents / 100, CustomerEmail);
                 end;
             }
             action(ReadInvoiceState)
@@ -67,9 +67,9 @@ page 70500960 "MONEI E2E Helper"
 
                 trigger OnAction()
                 var
-                    MONEIE2EHelper: Codeunit "MONEI E2E Helper";
+                    MNIE2EHelper: Codeunit "MNI E2E Helper";
                 begin
-                    LastResult := MONEIE2EHelper.ReadInvoiceState(InvoiceNo);
+                    LastResult := MNIE2EHelper.ReadInvoiceState(InvoiceNo);
                 end;
             }
         }
