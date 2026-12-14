@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.1/.Modules/settings.schema.json",
+  "type": "AppSource App",
+  "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@v10.1",
+  "country": "es",
+  "appFolders": [
+    "app"
+  ],
+  "testFolders": [
+    "test"
+  ],
+  "appSourceCopMandatoryAffixes": [
+    "MONEI"
+  ],
+  "enableAppSourceCop": true,
+  "enableCodeCop": true,
+  "enableUICop": true,
+  "enablePerTenantExtensionCop": false,
+  "doNotSignApps": true,
+  "runNumberOffset": 34,
+  "DeployToSandbox": {
+    "EnvironmentName": "sandbox",
+    "Branches": [
+      "main"
+    ]
+  }
+}

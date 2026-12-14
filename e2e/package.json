@@ -1,0 +1,11 @@
+{
+  "name": "monei-businesscentral-e2e",
+  "private": true,
+  "description": "Playwright e2e for MONEI Payments in a Business Central container.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

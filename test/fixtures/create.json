@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "captured",
+    "request": "POST /v1/payments",
+    "date": "2026-12-10",
+    "command": "node e2e/scripts/capture-fixtures.ts"
+  },
+  "status": 200,
+  "body": {
+    "id": "8d9c5e1b9654223b81b3a6bc9e9822e5dc290b0f",
+    "amount": 110,
+    "currency": "EUR",
+    "orderId": "FIX-mxi7hsw2",
+    "description": "Invoice FIX-mxi7hsw2",
+    "accountId": "00000000-0000-0000-0000-000000000000",
+    "livemode": false,
+    "status": "PENDING",
+    "customer": {
+      "email": "buyer@example.com",
+      "name": "Ada Lovelace"
+    },
+    "shop": {
+      "name": "My company"
+    },
+    "billingDetails": {
+      "address": {
+        "country": "ES"
+      }
+    },
+    "traceDetails": {
+      "apiKey": "pk_test_****0000",
+      "comment": "BC fixture capture",
+      "countryCode": "ES",
+      "deviceType": "desktop",
+      "ip": "192.0.2.1",
+      "lang": "*",
+      "source": "MONEI/BusinessCentral",
+      "sourceVersion": "1.0.0",
+      "userAgent": "MONEI/BusinessCentral/1.0.0 (BC fixture capture)"
+    },
+    "metadata": {
+      "bcCompanyId": "11111111-2222-3333-4444-555555555555",
+      "bcInvoiceNo": "FIX-mxi7hsw2"
+    },
+    "createdAt": 1796946406,
+    "updatedAt": 1796946406,
+    "expireAt": 1797637606,
+    "nextAction": {
+      "type": "CONFIRM",
+      "redirectUrl": "https://secure.monei.com/payments/8d9c5e1b9654223b81b3a6bc9e9822e5dc290b0f"
+    }
+  }
+}

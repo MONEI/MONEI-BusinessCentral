@@ -1,0 +1,17 @@
+{
+  "source": {
+    "kind": "derived",
+    "from": "cancel-400.json",
+    "change": "status 409 and the conflict message of the MONEI cancel endpoint",
+    "date": "2026-12-10",
+    "command": "node e2e/scripts/capture-fixtures.ts"
+  },
+  "status": 409,
+  "body": {
+    "status": "ConflictError",
+    "statusCode": 409,
+    "message": "The payment is no longer pending",
+    "requestId": "21ac0795-f0da-45a4-b634-654082b486fd",
+    "requestTime": "2026-12-10T23:47:01Z"
+  }
+}

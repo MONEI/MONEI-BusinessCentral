@@ -1,0 +1,217 @@
+# Our own workflow, not an AL-Go system file: "Update AL-Go System Files" never overwrites it.
+name: e2e
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      docs_shots:
+        description: Take the docs.monei.com screenshots (e2e/specs/docs-shots.ts) in place of the payment specs
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    # Fork PRs get no repo secrets and Dependabot PRs get only Dependabot secrets, so the job is skipped there.
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CONTAINER_NAME: bce2e
+      BC_USER: admin
+      BC_URL: http://bce2e/BC/
+      SMTP4DEV_URL: http://bce2e:5000
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Report disk space at start
+        continue-on-error: true
+        run: ./e2e/scripts/report-disk.ps1 -Label 'at start'
+
+      - name: Check that the e2e account offers Bizum
+        env:
+          MONEI_TEST_API_KEY: ${{ secrets.MONEI_TEST_API_KEY }}
+        run: |
+          if (-not $env:MONEI_TEST_API_KEY) { throw 'Repo secret MONEI_TEST_API_KEY is not set.' }
+          $query = 'amount=400&currency=EUR'
+          $allowed = Invoke-RestMethod -Uri "https://api.monei.com/v1/allowed-payment-methods?$query&countryCode=ES" -Headers @{ Authorization = $env:MONEI_TEST_API_KEY }
+          $accountId = $allowed.accountId
+          if (-not $accountId) { throw 'allowed-payment-methods returned no accountId.' }
+          $publicES = Invoke-RestMethod -Uri "https://api.monei.com/v1/payment-methods?accountId=$accountId&$query&countryCode=ES"
+          $publicGeo = Invoke-RestMethod -Uri "https://api.monei.com/v1/payment-methods?accountId=$accountId&$query"
+          $lines = @(
+            "### MONEI payment methods for the e2e account ($($accountId.Substring(0, 8))…, livemode $($allowed.livemode))",
+            "- allowed-payment-methods (API key, countryCode=ES): $($allowed.paymentMethods -join ', ')",
+            "- payment-methods?accountId (countryCode=ES): $($publicES.paymentMethods -join ', ')",
+            "- payment-methods?accountId (no countryCode, runner geoIP $($publicGeo.countryCode)): $($publicGeo.paymentMethods -join ', ')"
+          )
+          $lines | ForEach-Object { Write-Host $_ }
+          $lines | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+          if ('bizum' -notin $publicES.paymentMethods) { throw 'Bizum is not offered to the e2e account with billing country ES.' }
+
+      - name: Download smtp4dev
+        run: |
+          # Self-contained Windows build, so it needs no .NET runtime. It runs inside the BC container
+          # (the workspace is mounted there as c:\sources): the container cannot reach the runner host.
+          $zip = Join-Path $env:RUNNER_TEMP 'smtp4dev.zip'
+          Invoke-WebRequest -Uri 'https://github.com/rnwood/smtp4dev/releases/download/3.16.1/Rnwood.Smtp4dev-win-x64-3.16.1.zip' -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath (Join-Path $env:GITHUB_WORKSPACE '.smtp4dev') -Force
+
+      - name: Move Docker data to the workspace drive
+        run: |
+          # On C: the BC image (~11 GB) and the container leave almost no space: C: has about 28 GB free at start.
+          # The workspace drive (D: on GitHub-hosted runners) has about 110 GB free. Docker holds no images yet.
+          $dataRoot = Join-Path (Split-Path -Qualifier $env:GITHUB_WORKSPACE) 'docker'
+          $configFile = 'C:\ProgramData\docker\config\daemon.json'
+          $config = if (Test-Path $configFile) { Get-Content $configFile -Raw | ConvertFrom-Json -AsHashtable } else { @{} }
+          $config['data-root'] = $dataRoot
+          New-Item -ItemType Directory -Force -Path (Split-Path $configFile), $dataRoot | Out-Null
+          $config | ConvertTo-Json | Set-Content -Path $configFile
+          Restart-Service docker
+          $actual = docker info --format '{{.DockerRootDir}}'
+          if ($actual -ne $dataRoot) { throw "Docker root dir is $actual, expected $dataRoot." }
+          Write-Host "Docker root dir: $actual"
+
+      - name: Create the BC container
+        run: |
+          Install-Module BcContainerHelper -RequiredVersion 6.1.21 -Force -AllowClobber -Scope CurrentUser
+          Import-Module BcContainerHelper
+          # The same artifact as AL-Go's default: the latest sandbox for country es.
+          $artifactUrl = Get-BcArtifactUrl -type Sandbox -country es -select Latest
+          Write-Host "Artifact: $artifactUrl"
+          $password = [guid]::NewGuid().ToString('N') + 'Aa1!'
+          Write-Host "::add-mask::$password"
+          "BC_PASSWORD=$password" | Add-Content -Path $env:GITHUB_ENV
+          $credential = New-Object pscredential $env:BC_USER, (ConvertTo-SecureString $password -AsPlainText -Force)
+          New-BcContainer -accept_eula -containerName $env:CONTAINER_NAME -artifactUrl $artifactUrl -auth UserPassword `
+            -Credential $credential -updateHosts -shortcuts None `
+            -additionalParameters @("--volume ""$($env:GITHUB_WORKSPACE):c:\sources""")
+          $company = (Get-CompanyInBcContainer -containerName $env:CONTAINER_NAME | Where-Object { $_.CompanyName -like 'CRONUS*' } | Select-Object -First 1).CompanyName
+          if (-not $company) { throw 'No CRONUS company in the container.' }
+          Write-Host "Company: $company"
+          "BC_COMPANY=$company" | Add-Content -Path $env:GITHUB_ENV
+
+      - name: Report disk space after the BC container
+        continue-on-error: true
+        run: ./e2e/scripts/report-disk.ps1 -Label 'after the BC container'
+
+      - name: Publish the app and the e2e helper
+        run: |
+          Import-Module BcContainerHelper
+          $credential = New-Object pscredential $env:BC_USER, (ConvertTo-SecureString $env:BC_PASSWORD -AsPlainText -Force)
+          foreach ($folder in @('app', 'e2e\helper')) {
+            $appFile = Compile-AppInBcContainer -containerName $env:CONTAINER_NAME -credential $credential `
+              -appProjectFolder (Join-Path $env:GITHUB_WORKSPACE $folder) `
+              -appOutputFolder (Join-Path $env:GITHUB_WORKSPACE '.output') `
+              -appSymbolsFolder (Join-Path $env:GITHUB_WORKSPACE '.alpackages')
+            Publish-BcContainerApp -containerName $env:CONTAINER_NAME -appFile $appFile -skipVerification -sync -install
+          }
+
+      - name: Start smtp4dev in the container, point BC at it, allow HttpClient requests for the app
+        run: |
+          Import-Module BcContainerHelper
+          $exe = Get-ChildItem -Path (Join-Path $env:GITHUB_WORKSPACE '.smtp4dev') -Recurse -Filter 'Rnwood.Smtp4dev.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Rnwood.Smtp4dev.exe not found in the release zip.' }
+          $containerExe = 'c:\sources' + $exe.FullName.Substring($env:GITHUB_WORKSPACE.Length)
+          docker exec -d $env:CONTAINER_NAME cmd /c "$containerExe --urls=http://0.0.0.0:5000 --smtpport=2525 --db= > c:\sources\smtp4dev.log 2>&1"
+          Invoke-ScriptInBcContainer -containerName $env:CONTAINER_NAME -scriptblock {
+            New-NetFirewallRule -DisplayName 'smtp4dev API' -Direction Inbound -Protocol TCP -LocalPort 5000 -Action Allow -ErrorAction SilentlyContinue | Out-Null
+          }
+          $isUp = $false
+          for ($i = 0; $i -lt 60 -and -not $isUp; $i++) {
+            try { Invoke-RestMethod -Uri "$env:SMTP4DEV_URL/api/messages" | Out-Null; $isUp = $true } catch { Start-Sleep -Seconds 2 }
+          }
+          if (-not $isUp) {
+            $inside = Invoke-ScriptInBcContainer -containerName $env:CONTAINER_NAME -scriptblock {
+              try { Invoke-RestMethod -Uri 'http://localhost:5000/api/messages' | Out-Null; 'reachable inside the container' } catch { "not reachable inside the container: $_" }
+            }
+            throw "smtp4dev API $env:SMTP4DEV_URL is not reachable from the runner; $inside."
+          }
+          Write-Host 'smtp4dev is up'
+          Invoke-NavContainerCodeunit -containerName $env:CONTAINER_NAME -CompanyName $env:BC_COMPANY -Codeunitid 70500960 `
+            -MethodName Configure -Argument 'localhost'
+
+      - name: Install Playwright
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install chromium
+
+      - name: Run Playwright
+        id: playwright
+        working-directory: e2e
+        env:
+          MONEI_TEST_API_KEY: ${{ secrets.MONEI_TEST_API_KEY }}
+          DOCS_SHOTS: ${{ inputs.docs_shots }}
+        run: |
+          # Not a secret: the scan must find it in the report, which proves the scan can read the report.
+          $canary = 'scan-canary-' + [guid]::NewGuid().ToString('N')
+          "E2E_SCAN_CANARY=$canary" | Add-Content -Path $env:GITHUB_ENV
+          $env:E2E_SCAN_CANARY = $canary
+          if ($env:DOCS_SHOTS -eq 'true') {
+            $env:E2E_DOCS_SHOTS = '1'
+            npx playwright test --project=docs-shots
+          } else {
+            npx playwright test
+          }
+
+      - name: Report disk space at end
+        if: always()
+        continue-on-error: true
+        run: ./e2e/scripts/report-disk.ps1 -Label 'at end'
+
+      - name: Collect container logs
+        if: failure()
+        run: |
+          New-Item -ItemType Directory -Force -Path diagnostics | Out-Null
+          Copy-Item smtp4dev.log diagnostics -ErrorAction SilentlyContinue
+          if (-not (docker ps -q --filter "name=$env:CONTAINER_NAME")) { Write-Host 'No container.'; exit 0 }
+          docker logs $env:CONTAINER_NAME *> diagnostics/container.log
+          Import-Module BcContainerHelper
+          Invoke-ScriptInBcContainer -containerName $env:CONTAINER_NAME -scriptblock {
+            Get-EventLog -LogName Application -Newest 300 | Format-List TimeGenerated, EntryType, Source, Message | Out-String -Width 400
+          } | Set-Content -Path diagnostics/eventlog.txt
+
+      - name: Check that no uploaded file holds the API key
+        id: scan
+        if: always() && steps.playwright.outcome != 'skipped'
+        working-directory: e2e
+        env:
+          MONEI_TEST_API_KEY: ${{ secrets.MONEI_TEST_API_KEY }}
+        run: node scripts/scan-artifacts.ts playwright-report test-results docs-shots ../diagnostics
+
+      - name: Upload the report
+        # Never upload files the key scan did not pass. Without a Playwright run there is no key in any file.
+        if: always() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'skipped')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-report
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+            diagnostics
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload the docs screenshots
+        if: always() && inputs.docs_shots && steps.scan.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-shots
+          path: e2e/docs-shots
+          if-no-files-found: error
+          retention-days: 7

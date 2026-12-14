@@ -1,0 +1,741 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="es-ES" original="MONEI Payments">
+    <body>
+      <group id="body">
+        <trans-unit id="Table 2884352422 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI Payment</source>
+          <target state="translated">Pago MONEI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - NamedType 2917109356" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI does not know this payment. The API key may be from another MONEI account.</source>
+          <target state="translated">MONEI no reconoce este pago. Es posible que la clave de API sea de otra cuenta de MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - NamedType NotFoundReviewMsg</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 636392376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Amount</source>
+          <target state="translated">Importe</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 2570673311 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created At</source>
+          <target state="translated">Fecha creación</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Created At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 4190130733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer No.</source>
+          <target state="translated">Nº cliente</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target state="translated">Nº mov.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 904549807 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expires At</source>
+          <target state="translated">Fecha caducidad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Expires At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 166038250 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice No.</source>
+          <target state="translated">Nº factura</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Invoice No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 401751910 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Error</source>
+          <target state="translated">Último error</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Last Error - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 3817506388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Link</source>
+          <target state="translated">Enlace de pago</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Link - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 2355963207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Live Mode</source>
+          <target state="translated">Modo real</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Live Mode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 549160309 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Needs Review</source>
+          <target state="translated">Requiere revisión</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Needs Review - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 1271478224 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Next Check At</source>
+          <target state="translated">Próxima comprobación</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Next Check At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 2070199485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order Id</source>
+          <target state="translated">Id. de pedido</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Order Id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 260925745 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Id</source>
+          <target state="translated">Id. de pago</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Payment Id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 2960574539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Document No.</source>
+          <target state="translated">Nº documento registrado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Posted Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 3445422215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Receipt Posted</source>
+          <target state="translated">Cobro registrado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Receipt Posted - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 686862138 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Review Reason</source>
+          <target state="translated">Motivo de revisión</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Review Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2884352422 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <target state="translated">Estado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Payment - Field Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI Setup</source>
+          <target state="translated">Configuración de MONEI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - NamedType 204737282" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set the MONEI API key before you enable MONEI.</source>
+          <target state="translated">Configure la clave de API de MONEI antes de habilitar MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - NamedType APIKeyMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - NamedType 3329271862" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The API key is not valid. A MONEI API key starts with pk_live_, pk_test_, mk_live_ or mk_test_.</source>
+          <target state="translated">La clave de API no es válida. Una clave de API de MONEI empieza por pk_live_, pk_test_, mk_live_ o mk_test_.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - NamedType APIKeyPrefixErr</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - NamedType 1280081827" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select a clearing account that exists before you enable MONEI.</source>
+          <target state="translated">Seleccione una cuenta puente que exista antes de habilitar MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - NamedType ClearingAccountMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - NamedType 2771286987" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the payment number series before you enable MONEI.</source>
+          <target state="translated">Seleccione la serie numérica de cobros antes de habilitar MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - NamedType PaymentNosMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - NamedType 2872892083" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to update the sales invoices that are not posted yet with this payment service setting?</source>
+          <target state="translated">¿Desea actualizar las facturas de venta aún no registradas con esta configuración del servicio de pago?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - NamedType UpdateOpenInvoicesQst</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - Field 3302455580 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Always Include on Documents</source>
+          <target state="translated">Incluir siempre en documentos</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - Field Always Include on Documents - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - Field 1076709841 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clearing Account No.</source>
+          <target state="translated">Nº cuenta puente</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - Field Clearing Account No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - Field 2183762940 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clearing Account Type</source>
+          <target state="translated">Tipo cuenta puente</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - Field Clearing Account Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - Field 2183762940 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bank Account,G/L Account</source>
+          <target state="translated">Banco,Cuenta</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - Field Clearing Account Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - Field 2891538263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enabled</source>
+          <target state="translated">Habilitado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - Field Enabled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - Field 671273438 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key Live Mode</source>
+          <target state="translated">Clave en modo real</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - Field Key Live Mode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - Field 3223844823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Link Grace Days</source>
+          <target state="translated">Días de gracia del enlace</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - Field Link Grace Days - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - Field 4187729674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Nos.</source>
+          <target state="translated">Nº serie cobros</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - Field Payment Nos. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 649701761 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <target state="translated">Clave primaria</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table MONEI Setup - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2286506603 - NamedType 339075799" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The MONEI API key is not set. Set it on the MONEI Setup page.</source>
+          <target state="translated">La clave de API de MONEI no está configurada. Configúrela en la página Configuración de MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI API Client - NamedType APIKeyNotSetErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2286506603 - NamedType 1038378497" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 header could not be added to the request to MONEI.</source>
+          <target state="translated">No se ha podido añadir el encabezado %1 a la solicitud a MONEI.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the HTTP header name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI API Client - NamedType HeaderNotAddedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2286506603 - NamedType 2679027688" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The environment blocked the request to MONEI. Open Extension Management, choose Configure for MONEI Payments and turn on Allow HttpClient Requests.</source>
+          <target state="translated">El entorno ha bloqueado la solicitud a MONEI. Abra Administración de extensiones, elija Configurar en MONEI Payments y active Permitir solicitudes HttpClient.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI API Client - NamedType RequestBlockedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2286506603 - NamedType 1334027089" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Business Central could not reach MONEI: %1</source>
+          <target state="translated">Business Central no ha podido conectar con MONEI: %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the error text of the failed request</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI API Client - NamedType RequestFailedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3301374489 - NamedType 821287854" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pay with MONEI</source>
+          <target state="translated">Pagar con MONEI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payment Service Mgt. - NamedType PayWithMONEITxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3301374489 - NamedType 1162435893" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Your customer pays the invoice online by card, Bizum or another payment method through a MONEI payment link.</source>
+          <target state="translated">Su cliente paga la factura en línea con tarjeta, Bizum u otro método de pago mediante un enlace de pago de MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payment Service Mgt. - NamedType ServiceDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3301374489 - NamedType 866661614" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI</source>
+          <target state="translated">MONEI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payment Service Mgt. - NamedType ServiceNameTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3320201203 - NamedType 2832301081" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The amount is above EUR 100,000.00, the maximum of a MONEI payment.</source>
+          <target state="translated">El importe supera 100.000,00 EUR, el máximo de un pago de MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payments - NamedType AmountTooHighMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3320201203 - NamedType 819433171" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI did not cancel the old payment link, and its amount is no longer the remaining amount. Try again later.</source>
+          <target state="translated">MONEI no ha cancelado el enlace de pago anterior, y su importe ya no es el importe pendiente. Inténtelo de nuevo más tarde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payments - NamedType CancelRefusedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3320201203 - NamedType 1427565258" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice %1</source>
+          <target state="translated">Factura %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the posted sales invoice number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payments - NamedType DescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3320201203 - NamedType 118335363" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The answer from MONEI was not complete. Try again later.</source>
+          <target state="translated">La respuesta de MONEI no estaba completa. Inténtelo de nuevo más tarde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payments - NamedType MalformedResponseErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3320201203 - NamedType 1625246343" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI answered with status %1: %2</source>
+          <target state="translated">MONEI ha respondido con el estado %1: %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the HTTP status code, %2 = the error message from MONEI</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payments - NamedType MONEIErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3320201203 - NamedType 463446852" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice %1 has no MONEI payment link. %2</source>
+          <target state="translated">La factura %1 no tiene enlace de pago de MONEI. %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the posted sales invoice number, %2 = the reason</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payments - NamedType NoLinkMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3320201203 - NamedType 3973569466" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI payment links are only for invoices in EUR.</source>
+          <target state="translated">Los enlaces de pago de MONEI solo están disponibles para facturas en EUR.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payments - NamedType NotEURMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3320201203 - NamedType 1734969310" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The receipt could not be posted. Fix the cause in Last Error, then clear the review.</source>
+          <target state="translated">No se ha podido registrar el cobro. Corrija la causa indicada en Último error y, después, elija Marcar como revisado.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Payments - NamedType PostingFailedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4288176456 - NamedType 2128373243" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI returned the amount %1, but this link is for %2. Nothing was posted.</source>
+          <target state="translated">MONEI ha devuelto el importe %1, pero este enlace es de %2. No se ha registrado nada.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the amount from MONEI, %2 = the amount of the link</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Post Receipt - NamedType AmountMismatchMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4288176456 - NamedType 2542744462" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI returned the currency %1, but this link is in EUR. Nothing was posted.</source>
+          <target state="translated">MONEI ha devuelto la divisa %1, pero este enlace está en EUR. No se ha registrado nada.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the currency code from MONEI</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Post Receipt - NamedType CurrencyMismatchMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4288176456 - NamedType 1973642149" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The answer from MONEI was not complete. Nothing was posted.</source>
+          <target state="translated">La respuesta de MONEI no estaba completa. No se ha registrado nada.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Post Receipt - NamedType IncompleteAnswerMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4288176456 - NamedType 704582555" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The payment is posted, but it is not fully applied to the invoice. Apply the rest of the payment yourself.</source>
+          <target state="translated">El cobro se ha registrado, pero no se ha liquidado totalmente con la factura. Liquide manualmente el importe restante.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Post Receipt - NamedType NotAppliedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4288176456 - NamedType 1824768234" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI returned the order ID %1, but this link has the order ID %2. Nothing was posted.</source>
+          <target state="translated">MONEI ha devuelto el Id. de pedido %1, pero el de este enlace es %2. No se ha registrado nada.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the order ID from MONEI, %2 = the order ID of the link</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Post Receipt - NamedType OrderIdMismatchMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4288176456 - NamedType 3141083001" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The payment status at MONEI changed to %1 before the receipt was posted. Nothing was posted. Check the payment in the MONEI Dashboard.</source>
+          <target state="translated">El estado del pago en MONEI ha cambiado a %1 antes de registrar el cobro. No se ha registrado nada. Revise el pago en el Dashboard de MONEI.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the payment status</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Post Receipt - NamedType StatusChangedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4288176456 - NamedType 2473769863" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This is a test-mode payment, and this is a production environment. Business Central posts test-mode payments only in a sandbox environment. Nothing was posted.</source>
+          <target state="translated">Este es un pago en modo de prueba, y este es un entorno de producción. Business Central solo registra pagos en modo de prueba en un entorno de sandbox. No se ha registrado nada.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Post Receipt - NamedType TestPaymentMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4218317298 - NamedType 1849095067" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set up MONEI payment links on posted sales invoices.</source>
+          <target state="translated">Configure los enlaces de pago de MONEI en las facturas de venta registradas.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Setup Subscribers - NamedType SetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4218317298 - NamedType 427376103" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI, payment, link, Bizum, card</source>
+          <target state="translated">MONEI, pago, cobro, enlace, Bizum, tarjeta</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Setup Subscribers - NamedType SetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4218317298 - NamedType 3141485247" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI Payments</source>
+          <target state="translated">MONEI Payments</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Setup Subscribers - NamedType SetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4218317298 - NamedType 784599457" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI Payments</source>
+          <target state="translated">MONEI Payments</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Setup Subscribers - NamedType SetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1065201693 - NamedType 2721306100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The payment failed. Send the invoice again: the customer gets a new link.</source>
+          <target state="translated">El pago ha fallado. Vuelva a enviar la factura: el cliente recibirá un enlace nuevo.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Sync Status - NamedType PaymentFailedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1065201693 - NamedType 2991371849" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The payment status at MONEI is %1. Check the payment in the MONEI Dashboard.</source>
+          <target state="translated">El estado del pago en MONEI es %1. Revise el pago en el Dashboard de MONEI.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the payment status</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MONEI Sync Status - NamedType StatusReviewMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI Payments</source>
+          <target state="translated">Pagos MONEI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 636392376 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the amount in EUR that the customer pays through the link.</source>
+          <target state="translated">Especifica el importe en EUR que el cliente paga mediante el enlace.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 2570673311 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies when the payment link was made.</source>
+          <target state="translated">Especifica cuándo se creó el enlace de pago.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Created At - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 4190130733 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the customer who pays the invoice.</source>
+          <target state="translated">Especifica el cliente que paga la factura.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Customer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 904549807 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies when the payment link stops working.</source>
+          <target state="translated">Especifica cuándo deja de funcionar el enlace de pago.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Expires At - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 166038250 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the posted sales invoice that the payment link is for.</source>
+          <target state="translated">Especifica la factura de venta registrada a la que corresponde el enlace de pago.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Invoice No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 401751910 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the last error when Business Central checked this payment.</source>
+          <target state="translated">Especifica el último error que se produjo cuando Business Central comprobó este pago.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Last Error - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 3817506388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the MONEI payment link. You can copy it and send it to the customer.</source>
+          <target state="translated">Especifica el enlace de pago de MONEI. Puede copiarlo y enviarlo al cliente.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Link - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 2355963207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the link was made with a live API key. A link made with a test key cannot be paid with real money.</source>
+          <target state="translated">Especifica si el enlace se creó con una clave de API real. Un enlace creado con una clave de prueba no se puede pagar con dinero real.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Live Mode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 549160309 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if you must check this payment.</source>
+          <target state="translated">Especifica si debe revisar este pago.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Needs Review - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 1271478224 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies when Business Central checks this payment at MONEI next.</source>
+          <target state="translated">Especifica cuándo volverá Business Central a comprobar este pago en MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Next Check At - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 2070199485 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the order ID of the payment at MONEI.</source>
+          <target state="translated">Especifica el Id. de pedido del pago en MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Order Id - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 260925745 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the ID of the payment at MONEI.</source>
+          <target state="translated">Especifica el Id. del pago en MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Payment Id - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 2960574539 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the document number of the posted customer payment.</source>
+          <target state="translated">Especifica el número de documento del cobro registrado.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Posted Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 3445422215 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the customer payment is posted.</source>
+          <target state="translated">Especifica si el cobro del cliente está registrado.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Receipt Posted - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 686862138 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies why you must check this payment.</source>
+          <target state="translated">Especifica por qué debe revisar este pago.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Review Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the status of the payment at MONEI.</source>
+          <target state="translated">Especifica el estado del pago en MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Control Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Action 703339876 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check all open payments at MONEI now, and post the customer payments that are paid. Payments that need review are skipped.</source>
+          <target state="translated">Comprueba ahora en MONEI todos los pagos abiertos y registra los cobros de los que ya están pagados. Se omiten los pagos que requieren revisión.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Action CheckNow - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Action 703339876 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Now</source>
+          <target state="translated">Comprobar ahora</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Action CheckNow - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Action 1189210245 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mark the selected payments as reviewed after you fixed the cause. Open payments are checked at MONEI again at the next sync.</source>
+          <target state="translated">Marca los pagos seleccionados como revisados una vez corregida la causa. Los pagos abiertos se vuelven a comprobar en MONEI en la siguiente sincronización.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Action ClearReview - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - Action 1189210245 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Review</source>
+          <target state="translated">Marcar como revisado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - Action ClearReview - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - View 197430133 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Needs Review</source>
+          <target state="translated">Requieren revisión</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - View NeedsReview - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3320201203 - View 4259830144 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open</source>
+          <target state="translated">Abiertos</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Payments - View Open - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI Setup</source>
+          <target state="translated">Configuración de MONEI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - NamedType 2102546409" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI payments are checked every 5 minutes by the job queue.</source>
+          <target state="translated">La cola de trabajos comprobará los pagos de MONEI cada 5 minutos.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - NamedType SyncScheduledMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 1951792025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Key</source>
+          <target state="translated">Clave de API</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control APIKey - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 671273438 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the saved API key is a live key. Payment links made with a test key cannot be paid with real money.</source>
+          <target state="translated">Especifica si la clave de API guardada es una clave real. Los enlaces de pago creados con una clave de prueba no se pueden pagar con dinero real.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control Key Live Mode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 2675565279 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if an API key is saved.</source>
+          <target state="translated">Especifica si hay una clave de API guardada.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control KeySet - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 2675565279 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key Set</source>
+          <target state="translated">Clave guardada</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control KeySet - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 4074786805 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the API key of your MONEI account. The key is kept in isolated storage and is never shown again.</source>
+          <target state="translated">Especifica la clave de API de su cuenta de MONEI. La clave se guarda en almacenamiento aislado y no se vuelve a mostrar.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control NewAPIKey - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 4074786805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Key</source>
+          <target state="translated">Clave de API</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control NewAPIKey - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">General</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 3302455580 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if MONEI is added to every new sales document as a payment service.</source>
+          <target state="translated">Especifica si MONEI se añade como servicio de pago a cada documento de venta nuevo.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control Always Include on Documents - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 2891538263 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if MONEI payment links are added to posted sales invoices.</source>
+          <target state="translated">Especifica si se añaden enlaces de pago de MONEI a las facturas de venta registradas.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control Enabled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 3223844823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies how many days after the invoice due date the payment link stays valid.</source>
+          <target state="translated">Especifica cuántos días después de la fecha de vencimiento de la factura sigue siendo válido el enlace de pago.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control Link Grace Days - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 2808404044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting</source>
+          <target state="translated">Registro</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control Posting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 1076709841 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the account that receives the balancing entry of each MONEI payment.</source>
+          <target state="translated">Especifica la cuenta que recibe la contrapartida de cada cobro de MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control Clearing Account No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 2183762940 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of the account that receives the balancing entry of each MONEI payment.</source>
+          <target state="translated">Especifica el tipo de la cuenta que recibe la contrapartida de cada cobro de MONEI.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control Clearing Account Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Control 4187729674 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number series for the document numbers of posted MONEI payments.</source>
+          <target state="translated">Especifica la serie numérica de los números de documento de los cobros de MONEI registrados.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Control Payment Nos. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Action 1989478090 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete the saved API key. MONEI is disabled until you set a new key.</source>
+          <target state="translated">Elimina la clave de API guardada. MONEI queda deshabilitado hasta que configure una clave nueva.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Action ClearAPIKey - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Action 1989478090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear API Key</source>
+          <target state="translated">Eliminar clave de API</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Action ClearAPIKey - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Action 4272812246 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create the job queue entry that checks MONEI for paid invoices every 5 minutes. If it exists and stopped, it starts again.</source>
+          <target state="translated">Crea el movimiento de cola de trabajos que comprueba en MONEI cada 5 minutos si las facturas están pagadas. Si ya existe y está detenido, lo vuelve a iniciar.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Action ScheduleSync - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 649701761 - Action 4272812246 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Schedule Sync</source>
+          <target state="translated">Programar sincronización</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MONEI Setup - Action ScheduleSync - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2712940724 - Action 4162644731 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2420212404">
+          <source>View the MONEI payment links of this invoice.</source>
+          <target state="translated">Muestra los enlaces de pago de MONEI de esta factura.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension MONEI Posted Sales Invoice - Action MONEIPayments - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2712940724 - Action 4162644731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2420212404">
+          <source>MONEI payments</source>
+          <target state="translated">Pagos MONEI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension MONEI Posted Sales Invoice - Action MONEIPayments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI Payment Status</source>
+          <target state="translated">Estado de pago MONEI</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 381497705 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Authorized</source>
+          <target state="translated">Autorizado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Authorized - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 3844911025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Canceled</source>
+          <target state="translated">Cancelado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Canceled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 1481297009 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expired</source>
+          <target state="translated">Caducado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Expired - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 3826689261 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Failed</source>
+          <target state="translated">Fallido</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Failed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 3427374357 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not Found</source>
+          <target state="translated">No encontrado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Not Found - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 3042959782 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Paid Out</source>
+          <target state="translated">Abonado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Paid Out - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 3224813659 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Partially Refunded</source>
+          <target state="translated">Reembolsado parcialmente</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Partially Refunded - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 3481143665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pending</source>
+          <target state="translated">Pendiente</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Pending - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 4052134344 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pending Processing</source>
+          <target state="translated">Procesando</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Pending Processing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 1869511145 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refunded</source>
+          <target state="translated">Reembolsado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Refunded - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 4250603909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Succeeded</source>
+          <target state="translated">Pagado</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Succeeded - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3420161362 - EnumValue 4294440508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown</source>
+          <target state="translated">Desconocido</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum MONEI Payment Status - EnumValue Unknown - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 4062119265 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI Payments - Admin</source>
+          <target state="translated">MONEI Payments - Administrador</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MONEI Admin - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3928634811 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MONEI Payments - User</source>
+          <target state="translated">MONEI Payments - Usuario</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MONEI User - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

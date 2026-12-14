@@ -1,0 +1,48 @@
+{
+  "id": "6e933e1e-4c39-43a0-8f44-d4c45f689ec8",
+  "name": "MONEI Payments",
+  "publisher": "MONEI",
+  "version": "1.0.0.0",
+  "brief": "Get posted sales invoices paid online with MONEI: cards, Bizum and more.",
+  "description": "Adds a MONEI payment link to your posted sales invoices, in the PDF and in the invoice email. Your customer pays by card, Bizum, Apple Pay, Google Pay or any other payment method enabled in your MONEI account. Business Central checks MONEI for the result and posts the customer payment, applied to the invoice.",
+  "privacyStatement": "https://monei.com/privacy-policy/",
+  "EULA": "https://monei.com/legal-notice/",
+  "help": "https://docs.monei.com/accounting/business-central",
+  "url": "https://monei.com",
+  "contextSensitiveHelpUrl": "https://docs.monei.com/accounting/business-central",
+  "logo": "logo.png",
+  "resourceFolders": [
+    "resources"
+  ],
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "29.0.0.0",
+  "application": "29.0.0.0",
+  "idRanges": [
+    {
+      "from": 70500000,
+      "to": 70500099
+    }
+  ],
+  "target": "Cloud",
+  "features": [
+    "TranslationFile",
+    "NoImplicitWith"
+  ],
+  "supportedLocales": [
+    "en-US",
+    "es-ES"
+  ],
+  "internalsVisibleTo": [
+    {
+      "id": "09fffeaf-59aa-4a0e-8c01-53b09dfd4f16",
+      "name": "MONEI Payments Tests",
+      "publisher": "MONEI"
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": false,
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
+  }
+}

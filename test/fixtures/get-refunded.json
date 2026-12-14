@@ -1,0 +1,101 @@
+{
+  "source": {
+    "kind": "captured",
+    "request": "GET /v1/payments/{id}",
+    "date": "2026-12-10",
+    "command": "node e2e/scripts/capture-fixtures.ts"
+  },
+  "status": 200,
+  "body": {
+    "id": "cecb097a952a79dd2da8d72e459f56bc363106fd",
+    "amount": 200,
+    "amountEUR": 200,
+    "currency": "EUR",
+    "orderId": "FIX-mxi7hvb0",
+    "description": "Invoice FIX-mxi7hvb0",
+    "accountId": "00000000-0000-0000-0000-000000000000",
+    "authorizationCode": "865907",
+    "livemode": false,
+    "status": "REFUNDED",
+    "statusCode": "E000",
+    "statusMessage": "Transaction approved",
+    "customer": {
+      "email": "buyer@example.com",
+      "name": "Ada Lovelace"
+    },
+    "shop": {
+      "name": "My company"
+    },
+    "billingDetails": {
+      "address": {
+        "country": "ES"
+      }
+    },
+    "refundedAmount": 200,
+    "sessionDetails": {
+      "browser": "Chrome Headless",
+      "browserAccept": "*/*",
+      "browserColorDepth": "24",
+      "browserDeviceMemory": "32",
+      "browserDevicePixelRatio": "1",
+      "browserHardwareConcurrency": "12",
+      "browserLanguages": "en-US",
+      "browserMaxTouchPoints": "0",
+      "browserPlatform": "Linux x86_64",
+      "browserScreenHeight": "720",
+      "browserScreenWidth": "1280",
+      "browserTimezoneName": "Europe/Madrid",
+      "browserTimezoneOffset": "-60",
+      "browserVersion": "159.0.8154.6",
+      "countryCode": "ES",
+      "deviceType": "desktop",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "ip": "192.0.2.1",
+      "lang": "en",
+      "os": "Linux",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+    },
+    "traceDetails": {
+      "apiKey": "pk_test_****0000",
+      "comment": "BC fixture capture",
+      "countryCode": "ES",
+      "deviceType": "desktop",
+      "ip": "192.0.2.1",
+      "lang": "*",
+      "source": "MONEI/BusinessCentral",
+      "sourceVersion": "1.0.0",
+      "userAgent": "MONEI/BusinessCentral/1.0.0 (BC fixture capture)"
+    },
+    "metadata": {
+      "bcCompanyId": "11111111-2222-3333-4444-555555555555",
+      "bcInvoiceNo": "FIX-mxi7hvb0"
+    },
+    "createdAt": 1796946409,
+    "updatedAt": 1796946429,
+    "pageOpenedAt": 1796946409,
+    "expireAt": 1797637609,
+    "paymentMethod": {
+      "method": "card",
+      "card": {
+        "bank": "Credit Agricole Bank Polska S.A.",
+        "brand": "visa",
+        "cardholderName": "ADA LOVELACE",
+        "country": "PL",
+        "expiration": 2048544000,
+        "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last4": "4406",
+        "threeDSecure": true,
+        "threeDSecureFlow": "CHALLENGE",
+        "threeDSecureStatus": "Y",
+        "threeDSecureVersion": "2.2.0",
+        "type": "credit"
+      }
+    },
+    "lastRefundReason": "requested_by_customer",
+    "lastRefundAmount": 150,
+    "nextAction": {
+      "type": "COMPLETE",
+      "redirectUrl": "https://secure.monei.com/payments/cecb097a952a79dd2da8d72e459f56bc363106fd/receipt"
+    }
+  }
+}

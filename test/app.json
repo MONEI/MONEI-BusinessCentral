@@ -1,0 +1,54 @@
+{
+  "id": "09fffeaf-59aa-4a0e-8c01-53b09dfd4f16",
+  "name": "MONEI Payments Tests",
+  "publisher": "MONEI",
+  "version": "1.0.0.0",
+  "brief": "Automated tests for MONEI Payments.",
+  "description": "Automated tests for MONEI Payments.",
+  "privacyStatement": "https://monei.com/privacy-policy/",
+  "EULA": "https://monei.com/legal-notice/",
+  "help": "https://docs.monei.com/accounting/business-central",
+  "url": "https://monei.com",
+  "resourceFolders": [
+    "fixtures"
+  ],
+  "dependencies": [
+    {
+      "id": "6e933e1e-4c39-43a0-8f44-d4c45f689ec8",
+      "name": "MONEI Payments",
+      "publisher": "MONEI",
+      "version": "1.0.0.0"
+    },
+    {
+      "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
+      "name": "Library Assert",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    },
+    {
+      "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
+      "name": "Tests-TestLibraries",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    },
+    {
+      "id": "40860557-a18d-42ad-aecb-22b7dd80dc80",
+      "name": "Permissions Mock",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "29.0.0.0",
+  "application": "29.0.0.0",
+  "idRanges": [
+    {
+      "from": 70500900,
+      "to": 70500999
+    }
+  ],
+  "target": "OnPrem",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

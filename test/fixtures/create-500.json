@@ -1,0 +1,17 @@
+{
+  "source": {
+    "kind": "derived",
+    "from": "cancel-400.json",
+    "change": "status 500 and the default message of InternalServerError",
+    "date": "2026-12-10",
+    "command": "node e2e/scripts/capture-fixtures.ts"
+  },
+  "status": 500,
+  "body": {
+    "status": "InternalServerError",
+    "statusCode": 500,
+    "message": "Internal Server Error",
+    "requestId": "21ac0795-f0da-45a4-b634-654082b486fd",
+    "requestTime": "2026-12-10T23:47:01Z"
+  }
+}

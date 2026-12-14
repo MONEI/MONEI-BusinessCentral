@@ -1,0 +1,16 @@
+{
+  "source": {
+    "kind": "captured",
+    "request": "GET /v1/payments/{id} (an ID not in the account)",
+    "date": "2026-12-10",
+    "command": "node e2e/scripts/capture-fixtures.ts"
+  },
+  "status": 404,
+  "body": {
+    "status": "NotFoundError",
+    "statusCode": 404,
+    "message": "Resource not found",
+    "requestId": "f1f20822-0fbe-4c78-a550-e41f624d3c5b",
+    "requestTime": "2026-12-10T23:47:47Z"
+  }
+}

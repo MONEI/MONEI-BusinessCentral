@@ -1,0 +1,25 @@
+{
+  "id": "02397f51-56b0-4370-9281-dd25002979a4",
+  "name": "MONEI Payments E2E Helper",
+  "publisher": "MONEI",
+  "version": "1.0.0.0",
+  "brief": "Setup steps for the MONEI Payments e2e container. Never shipped.",
+  "description": "Published only into the disposable e2e container: allows HttpClient requests for MONEI Payments, adds an SMTP account that points to smtp4dev, and posts and reads the test invoices.",
+  "privacyStatement": "https://monei.com/privacy-policy/",
+  "EULA": "https://monei.com/legal-notice/",
+  "help": "https://docs.monei.com/accounting/business-central",
+  "url": "https://monei.com",
+  "dependencies": [],
+  "platform": "29.0.0.0",
+  "application": "29.0.0.0",
+  "idRanges": [
+    {
+      "from": 70500960,
+      "to": 70500969
+    }
+  ],
+  "target": "OnPrem",
+  "features": [
+    "NoImplicitWith"
+  ]
+}
