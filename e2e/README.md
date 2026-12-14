@@ -50,7 +50,7 @@ The scan cannot read pixels. Look at each PNG before you add it to the docs repo
 - `Configure(SmtpServer)`: the setup above. The SMTP connector's account table is internal, so the helper writes it through `RecordRef`.
 - Page `MNI E2E Helper` (70500960):
   - "Create Posted Invoice" posts an invoice of "Amount in Cents" (VAT included) to a new ES customer with "Customer Email" and MONEI as its payment service, dated today;
-  - "Read Invoice State" writes the invoice's MONEI Payment rows and customer ledger entries as JSON (table "MONEI Payment" is internal, so it reads it through `RecordRef`).
+  - "Read Invoice State" writes the invoice's MONEI Payment rows and customer ledger entries as JSON (table "MNI Payment" is internal, so it reads it through `RecordRef`).
 
   Each action writes "Last Result"; a dialog instead fails the spec with its text.
 
