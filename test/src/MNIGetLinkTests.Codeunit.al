@@ -11,7 +11,7 @@ using MONEI.Payments;
 using System.Globalization;
 using System.TestLibraries.Utilities;
 
-codeunit 70500902 "MONEI GetLink Tests"
+codeunit 70500902 "MNI GetLink Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;
@@ -25,9 +25,9 @@ codeunit 70500902 "MONEI GetLink Tests"
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibraryLowerPermissions: Codeunit "Library - Lower Permissions";
         LibraryReportDataset: Codeunit "Library - Report Dataset";
-        MONEIHttpMock: Codeunit "MONEI Http Mock";
-        MONEITestLibrary: Codeunit "MONEI Test Library";
-        MONEIPayments: Codeunit "MONEI Payments";
+        MNIHttpMock: Codeunit "MNI Http Mock";
+        MNITestLibrary: Codeunit "MNI Test Library";
+        MNIPayments: Codeunit "MNI Payments";
         IsInitialized: Boolean;
         NotificationCount: Integer;
         TestKeyTok: Label 'pk_test_0123456789abcdef0123456789abcdef', Locked = true;
@@ -49,7 +49,7 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure RenderedInvoicePrintsCreatedLink()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: the link is missing on the PDF.
         Initialize();
@@ -59,8 +59,8 @@ codeunit 70500902 "MONEI GetLink Tests"
         Assert.AreEqual(StrSubstNo(LinkTok, FirstPaymentIdTok), RenderInvoice(SalesInvoiceHeader), 'The invoice must print the created MONEI link.');
 
         AssertRequests(FirstPaymentIdTok, 0, 0, 1);
-        FindRow(FirstPaymentIdTok, MONEIPayment);
-        Assert.AreEqual(SalesInvoiceHeader."No.", MONEIPayment."Invoice No.", 'The row must belong to the invoice.');
+        FindRow(FirstPaymentIdTok, MNIPayment);
+        Assert.AreEqual(SalesInvoiceHeader."No.", MNIPayment."Invoice No.", 'The row must belong to the invoice.');
     end;
 
     [Test]
@@ -92,18 +92,18 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure SecondRenderReusesLink()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
         FirstLink: Text;
     begin
         // Bug: duplicate payable links. Email renders an invoice twice and Post and Send three times.
         Initialize();
         FirstLink := CreateFirstLink(SalesInvoiceHeader);
 
-        Assert.AreEqual(FirstLink, MONEIPayments.GetLink(SalesInvoiceHeader), 'A second render must print the same link.');
+        Assert.AreEqual(FirstLink, MNIPayments.GetLink(SalesInvoiceHeader), 'A second render must print the same link.');
 
         AssertRequests(FirstPaymentIdTok, 0, 0, 0);
-        MONEIPayment.SetRange("Invoice No.", SalesInvoiceHeader."No.");
-        Assert.AreEqual(1, MONEIPayment.Count(), 'A second render must not add a row.');
+        MNIPayment.SetRange("Invoice No.", SalesInvoiceHeader."No.");
+        Assert.AreEqual(1, MNIPayment.Count(), 'A second render must not add a row.');
     end;
 
     [Test]
@@ -111,23 +111,23 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure PartPaymentRenewsLink()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: two payable links, the old one for the full amount.
         Initialize();
         CreateFirstLink(SalesInvoiceHeader);
-        MONEITestLibrary.PayInvoice(SalesInvoiceHeader, Round(SalesInvoiceHeader.GetRemainingAmount() / 2, 0.01));
+        MNITestLibrary.PayInvoice(SalesInvoiceHeader, Round(SalesInvoiceHeader.GetRemainingAmount() / 2, 0.01));
         EnqueueGet(FirstPaymentIdTok, 'get-pending', 'PENDING');
         EnqueueCancelled(FirstPaymentIdTok);
         EnqueueCreate(SecondPaymentIdTok);
 
-        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MONEIPayments.GetLink(SalesInvoiceHeader), 'A changed remaining amount must print a new link.');
+        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MNIPayments.GetLink(SalesInvoiceHeader), 'A changed remaining amount must print a new link.');
 
         AssertRequests(FirstPaymentIdTok, 1, 1, 1);
-        FindRow(FirstPaymentIdTok, MONEIPayment);
-        Assert.AreEqual(MONEIPayment.Status::Canceled, MONEIPayment.Status, 'The old row must be closed as Canceled.');
-        FindRow(SecondPaymentIdTok, MONEIPayment);
-        Assert.AreEqual(SalesInvoiceHeader.GetRemainingAmount(), MONEIPayment.Amount, 'The new link must be for the remaining amount.');
+        FindRow(FirstPaymentIdTok, MNIPayment);
+        Assert.AreEqual(MNIPayment.Status::Canceled, MNIPayment.Status, 'The old row must be closed as Canceled.');
+        FindRow(SecondPaymentIdTok, MNIPayment);
+        Assert.AreEqual(SalesInvoiceHeader.GetRemainingAmount(), MNIPayment.Amount, 'The new link must be for the remaining amount.');
     end;
 
     [Test]
@@ -143,7 +143,7 @@ codeunit 70500902 "MONEI GetLink Tests"
         SetExpiringSoon(FirstPaymentIdTok);
         EnqueueGet(FirstPaymentIdTok, 'get-pending-processing', 'PENDING_PROCESSING');
 
-        Assert.AreEqual(FirstLink, MONEIPayments.GetLink(SalesInvoiceHeader), 'A payment in flight must keep its link.');
+        Assert.AreEqual(FirstLink, MNIPayments.GetLink(SalesInvoiceHeader), 'A payment in flight must keep its link.');
 
         AssertRequests(FirstPaymentIdTok, 1, 0, 0);
     end;
@@ -153,7 +153,7 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure FailedOldPaymentGetsNewLink()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: a dead link is printed forever.
         Initialize();
@@ -162,11 +162,11 @@ codeunit 70500902 "MONEI GetLink Tests"
         EnqueueGet(FirstPaymentIdTok, 'get-failed', 'FAILED');
         EnqueueCreate(SecondPaymentIdTok);
 
-        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MONEIPayments.GetLink(SalesInvoiceHeader), 'A failed payment must get a new link.');
+        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MNIPayments.GetLink(SalesInvoiceHeader), 'A failed payment must get a new link.');
 
         AssertRequests(FirstPaymentIdTok, 1, 0, 1);
-        FindRow(FirstPaymentIdTok, MONEIPayment);
-        Assert.AreEqual(MONEIPayment.Status::Failed, MONEIPayment.Status, 'The old row must be closed as Failed.');
+        FindRow(FirstPaymentIdTok, MNIPayment);
+        Assert.AreEqual(MNIPayment.Status::Failed, MNIPayment.Status, 'The old row must be closed as Failed.');
     end;
 
     [Test]
@@ -181,10 +181,10 @@ codeunit 70500902 "MONEI GetLink Tests"
         FirstLink := CreateFirstLink(SalesInvoiceHeader);
         SetExpiringSoon(FirstPaymentIdTok);
         EnqueueGet(FirstPaymentIdTok, 'get-pending', 'PENDING');
-        MONEIHttpMock.Enqueue(HttpRequestType::POST, StrSubstNo(CancelRouteTok, FirstPaymentIdTok), 'cancel-409');
+        MNIHttpMock.Enqueue(HttpRequestType::POST, StrSubstNo(CancelRouteTok, FirstPaymentIdTok), 'cancel-409');
         EnqueueGet(FirstPaymentIdTok, 'get-pending', 'PENDING');
 
-        Assert.AreEqual(FirstLink, MONEIPayments.GetLink(SalesInvoiceHeader), 'A payment that is still pending after a failed cancel must keep its link.');
+        Assert.AreEqual(FirstLink, MNIPayments.GetLink(SalesInvoiceHeader), 'A payment that is still pending after a failed cancel must keep its link.');
 
         AssertRequests(FirstPaymentIdTok, 2, 1, 0);
     end;
@@ -198,12 +198,12 @@ codeunit 70500902 "MONEI GetLink Tests"
         // Bug: after a part payment, a refused cancel prints the old link, and the buyer pays the old, higher amount.
         Initialize();
         CreateFirstLink(SalesInvoiceHeader);
-        MONEITestLibrary.PayInvoice(SalesInvoiceHeader, Round(SalesInvoiceHeader.GetRemainingAmount() / 2, 0.01));
+        MNITestLibrary.PayInvoice(SalesInvoiceHeader, Round(SalesInvoiceHeader.GetRemainingAmount() / 2, 0.01));
         EnqueueGet(FirstPaymentIdTok, 'get-pending', 'PENDING');
-        MONEIHttpMock.Enqueue(HttpRequestType::POST, StrSubstNo(CancelRouteTok, FirstPaymentIdTok), 'cancel-409');
+        MNIHttpMock.Enqueue(HttpRequestType::POST, StrSubstNo(CancelRouteTok, FirstPaymentIdTok), 'cancel-409');
         EnqueueGet(FirstPaymentIdTok, 'get-pending', 'PENDING');
 
-        Assert.AreEqual('', MONEIPayments.GetLink(SalesInvoiceHeader), 'An old link for another amount must not be printed.');
+        Assert.AreEqual('', MNIPayments.GetLink(SalesInvoiceHeader), 'An old link for another amount must not be printed.');
 
         AssertRequests(FirstPaymentIdTok, 2, 1, 0);
         Assert.AreEqual(1, NotificationCount, 'The user must be told why the invoice has no link.');
@@ -220,10 +220,10 @@ codeunit 70500902 "MONEI GetLink Tests"
         CreateFirstLink(SalesInvoiceHeader);
         SetExpiringSoon(FirstPaymentIdTok);
         EnqueueGet(FirstPaymentIdTok, 'get-pending', 'PENDING');
-        MONEIHttpMock.Enqueue(HttpRequestType::POST, StrSubstNo(CancelRouteTok, FirstPaymentIdTok), 'cancel-400');
+        MNIHttpMock.Enqueue(HttpRequestType::POST, StrSubstNo(CancelRouteTok, FirstPaymentIdTok), 'cancel-400');
         EnqueueGet(FirstPaymentIdTok, 'get-succeeded', 'SUCCEEDED');
 
-        Assert.AreEqual('', MONEIPayments.GetLink(SalesInvoiceHeader), 'A payment paid during the cancel must print no link.');
+        Assert.AreEqual('', MNIPayments.GetLink(SalesInvoiceHeader), 'A payment paid during the cancel must print no link.');
 
         AssertRequests(FirstPaymentIdTok, 2, 1, 0);
     end;
@@ -233,20 +233,20 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure PaidOldPaymentPrintsNoLinkAndIsCheckedNow()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: a double payment after a reprint, when the buyer paid and Sync did not run yet.
         Initialize();
         CreateFirstLink(SalesInvoiceHeader);
-        MONEITestLibrary.PayInvoice(SalesInvoiceHeader, Round(SalesInvoiceHeader.GetRemainingAmount() / 2, 0.01));
+        MNITestLibrary.PayInvoice(SalesInvoiceHeader, Round(SalesInvoiceHeader.GetRemainingAmount() / 2, 0.01));
         EnqueueGet(FirstPaymentIdTok, 'get-succeeded', 'SUCCEEDED');
 
-        Assert.AreEqual('', MONEIPayments.GetLink(SalesInvoiceHeader), 'A paid payment must print no link.');
+        Assert.AreEqual('', MNIPayments.GetLink(SalesInvoiceHeader), 'A paid payment must print no link.');
 
         AssertRequests(FirstPaymentIdTok, 1, 0, 0);
-        FindRow(FirstPaymentIdTok, MONEIPayment);
-        Assert.AreEqual(MONEIPayment.Status::Succeeded, MONEIPayment.Status, 'The row must show the paid status.');
-        MONEITestLibrary.AssertNearNowInDays(MONEIPayment."Next Check At", 0, 'Next Check At must be now, so Sync posts the receipt at once.');
+        FindRow(FirstPaymentIdTok, MNIPayment);
+        Assert.AreEqual(MNIPayment.Status::Succeeded, MNIPayment.Status, 'The row must show the paid status.');
+        MNITestLibrary.AssertNearNowInDays(MNIPayment."Next Check At", 0, 'Next Check At must be now, so Sync posts the receipt at once.');
     end;
 
     [Test]
@@ -263,7 +263,7 @@ codeunit 70500902 "MONEI GetLink Tests"
         EnqueueCancelled(FirstPaymentIdTok);
         EnqueueCreate(SecondPaymentIdTok);
 
-        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MONEIPayments.GetLink(SalesInvoiceHeader), 'A link that expires within a day must be renewed.');
+        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MNIPayments.GetLink(SalesInvoiceHeader), 'A link that expires within a day must be renewed.');
 
         AssertRequests(FirstPaymentIdTok, 1, 1, 1);
     end;
@@ -272,42 +272,42 @@ codeunit 70500902 "MONEI GetLink Tests"
     [HandlerFunctions('HttpHandler')]
     procedure ExpiryIsDueDatePlusGraceDays()
     var
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: the grace days are ignored.
         Initialize();
 
-        CreateLinkDueOn(Today() + 20, MONEIPayment);
+        CreateLinkDueOn(Today() + 20, MNIPayment);
 
-        MONEITestLibrary.AssertNearNowInDays(MONEIPayment."Expires At", 50, 'A link due in 20 days must expire 30 grace days after the due date.');
+        MNITestLibrary.AssertNearNowInDays(MNIPayment."Expires At", 50, 'A link due in 20 days must expire 30 grace days after the due date.');
     end;
 
     [Test]
     [HandlerFunctions('HttpHandler')]
     procedure OverdueInvoiceLinkExpiresInSevenDays()
     var
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: MONEI refuses an expiry in the past with a 400, so an overdue invoice never gets a link.
         Initialize();
 
-        CreateLinkDueOn(Today() - 40, MONEIPayment);
+        CreateLinkDueOn(Today() - 40, MNIPayment);
 
-        MONEITestLibrary.AssertNearNowInDays(MONEIPayment."Expires At", 7, 'A link whose due date plus grace days is past must expire in 7 days.');
+        MNITestLibrary.AssertNearNowInDays(MNIPayment."Expires At", 7, 'A link whose due date plus grace days is past must expire in 7 days.');
     end;
 
     [Test]
     [HandlerFunctions('HttpHandler')]
     procedure FarDueDateLinkExpiresInNinetyDays()
     var
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: MONEI deletes payments after 6 months, so the row would point to nothing.
         Initialize();
 
-        CreateLinkDueOn(Today() + 200, MONEIPayment);
+        CreateLinkDueOn(Today() + 200, MNIPayment);
 
-        MONEITestLibrary.AssertNearNowInDays(MONEIPayment."Expires At", 90, 'A link must expire in 90 days at most.');
+        MNITestLibrary.AssertNearNowInDays(MNIPayment."Expires At", 90, 'A link must expire in 90 days at most.');
     end;
 
     [Test]
@@ -316,7 +316,7 @@ codeunit 70500902 "MONEI GetLink Tests"
     var
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
         Suffix: Text;
         Index: Integer;
     begin
@@ -329,13 +329,13 @@ codeunit 70500902 "MONEI GetLink Tests"
         PostSalesInvoice(SalesHeader, SalesInvoiceHeader);
         EnqueueCreate(FirstPaymentIdTok);
 
-        MONEIPayments.GetLink(SalesInvoiceHeader);
+        MNIPayments.GetLink(SalesInvoiceHeader);
 
         AssertRequests(FirstPaymentIdTok, 0, 0, 1);
-        FindRow(FirstPaymentIdTok, MONEIPayment);
-        Assert.IsTrue(MONEIPayment."Order Id".StartsWith('M-' + Suffix + '-'), StrSubstNo('The space must become a hyphen. Order Id: %1', MONEIPayment."Order Id"));
-        for Index := 1 to StrLen(MONEIPayment."Order Id") do
-            Assert.IsTrue(StrPos(OrderIdCharsTok, CopyStr(MONEIPayment."Order Id", Index, 1)) > 0, StrSubstNo('Order Id %1 has a character that MONEI refuses.', MONEIPayment."Order Id"));
+        FindRow(FirstPaymentIdTok, MNIPayment);
+        Assert.IsTrue(MNIPayment."Order Id".StartsWith('M-' + Suffix + '-'), StrSubstNo('The space must become a hyphen. Order Id: %1', MNIPayment."Order Id"));
+        for Index := 1 to StrLen(MNIPayment."Order Id") do
+            Assert.IsTrue(StrPos(OrderIdCharsTok, CopyStr(MNIPayment."Order Id", Index, 1)) > 0, StrSubstNo('Order Id %1 has a character that MONEI refuses.', MNIPayment."Order Id"));
     end;
 
     [Test]
@@ -356,7 +356,7 @@ codeunit 70500902 "MONEI GetLink Tests"
         // BaseApp sends its own notification while it creates and posts a foreign-currency invoice.
         NotificationCount := 0;
 
-        Assert.AreEqual('', MONEIPayments.GetLink(SalesInvoiceHeader), 'A USD invoice must get no link.');
+        Assert.AreEqual('', MNIPayments.GetLink(SalesInvoiceHeader), 'A USD invoice must get no link.');
 
         Assert.AreEqual(1, NotificationCount, 'The user must be told why the invoice has no link.');
         AssertNoMONEIRequest();
@@ -378,7 +378,7 @@ codeunit 70500902 "MONEI GetLink Tests"
         CustLedgerEntry."Document Situation" := CustLedgerEntry."Document Situation"::Cartera;
         CustLedgerEntry.Modify();
 
-        Assert.AreEqual('', MONEIPayments.GetLink(SalesInvoiceHeader), 'An invoice sent to Cartera must get no link.');
+        Assert.AreEqual('', MNIPayments.GetLink(SalesInvoiceHeader), 'An invoice sent to Cartera must get no link.');
 
         AssertNoMONEIRequest();
     end;
@@ -393,9 +393,9 @@ codeunit 70500902 "MONEI GetLink Tests"
         // Bug: noise on every reprint of a paid invoice.
         Initialize();
         CreatePostedSalesInvoice(SalesInvoiceHeader);
-        MONEITestLibrary.PayInvoice(SalesInvoiceHeader, SalesInvoiceHeader.GetRemainingAmount());
+        MNITestLibrary.PayInvoice(SalesInvoiceHeader, SalesInvoiceHeader.GetRemainingAmount());
 
-        Assert.AreEqual('', MONEIPayments.GetLink(SalesInvoiceHeader), 'A paid invoice must get no link.');
+        Assert.AreEqual('', MNIPayments.GetLink(SalesInvoiceHeader), 'A paid invoice must get no link.');
 
         Assert.AreEqual(0, NotificationCount, 'A paid invoice must not send a notification.');
         AssertNoMONEIRequest();
@@ -413,10 +413,10 @@ codeunit 70500902 "MONEI GetLink Tests"
         // Bug: no way to resend the invoice after a decline.
         Initialize();
         CreateFirstLink(SalesInvoiceHeader);
-        SetRowStatus(FirstPaymentIdTok, "MONEI Payment Status"::Failed);
+        SetRowStatus(FirstPaymentIdTok, "MNI Payment Status"::Failed);
         EnqueueCreate(SecondPaymentIdTok);
 
-        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MONEIPayments.GetLink(SalesInvoiceHeader), 'A reprint after a failed payment must print a new link.');
+        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MNIPayments.GetLink(SalesInvoiceHeader), 'A reprint after a failed payment must print a new link.');
 
         AssertRequests(FirstPaymentIdTok, 0, 0, 1);
     end;
@@ -430,10 +430,10 @@ codeunit 70500902 "MONEI GetLink Tests"
         // Bug: an invoice is blocked for good after the API key changes to another account.
         Initialize();
         CreateFirstLink(SalesInvoiceHeader);
-        SetRowStatus(FirstPaymentIdTok, "MONEI Payment Status"::"Not Found");
+        SetRowStatus(FirstPaymentIdTok, "MNI Payment Status"::"Not Found");
         EnqueueCreate(SecondPaymentIdTok);
 
-        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MONEIPayments.GetLink(SalesInvoiceHeader), 'A reprint after a Not Found row must print a new link.');
+        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MNIPayments.GetLink(SalesInvoiceHeader), 'A reprint after a Not Found row must print a new link.');
 
         AssertRequests(FirstPaymentIdTok, 0, 0, 1);
     end;
@@ -443,17 +443,17 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure SucceededRowInReviewPrintsNoLink()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: a double payment after a receipt failed to post.
         Initialize();
         CreateFirstLink(SalesInvoiceHeader);
-        FindRow(FirstPaymentIdTok, MONEIPayment);
-        MONEIPayment.Status := MONEIPayment.Status::Succeeded;
-        MONEIPayment."Needs Review" := true;
-        MONEIPayment.Modify();
+        FindRow(FirstPaymentIdTok, MNIPayment);
+        MNIPayment.Status := MNIPayment.Status::Succeeded;
+        MNIPayment."Needs Review" := true;
+        MNIPayment.Modify();
 
-        Assert.AreEqual('', MONEIPayments.GetLink(SalesInvoiceHeader), 'A paid row in review must print no link.');
+        Assert.AreEqual('', MNIPayments.GetLink(SalesInvoiceHeader), 'A paid row in review must print no link.');
 
         AssertNoMONEIRequest();
     end;
@@ -462,26 +462,26 @@ codeunit 70500902 "MONEI GetLink Tests"
     [HandlerFunctions('HttpHandler')]
     procedure TestModeRowIgnoredWithLiveKey()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
         LiveLink: Text;
     begin
         // Bug: a test-mode link is printed on a live invoice, or a live link is not reused and every render makes a new payable link.
         Initialize();
         CreateFirstLink(SalesInvoiceHeader);
-        MONEISetup.Get();
-        MONEISetup.SetAPIKey(LiveKeyTok);
-        MONEIHttpMock.EnqueueLivePayment(HttpRequestType::POST, CreateRouteTok, 'create', SecondPaymentIdTok, FixtureOrderIdTok, 110, 'PENDING');
+        MNISetup.Get();
+        MNISetup.SetAPIKey(LiveKeyTok);
+        MNIHttpMock.EnqueueLivePayment(HttpRequestType::POST, CreateRouteTok, 'create', SecondPaymentIdTok, FixtureOrderIdTok, 110, 'PENDING');
 
-        LiveLink := MONEIPayments.GetLink(SalesInvoiceHeader);
+        LiveLink := MNIPayments.GetLink(SalesInvoiceHeader);
         Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), LiveLink, 'A live key must not reuse a test-mode link.');
-        Assert.AreEqual(LiveLink, MONEIPayments.GetLink(SalesInvoiceHeader), 'A second render with the live key must reuse the live link.');
+        Assert.AreEqual(LiveLink, MNIPayments.GetLink(SalesInvoiceHeader), 'A second render with the live key must reuse the live link.');
 
         AssertRequests(FirstPaymentIdTok, 0, 0, 1);
-        MONEIPayment.SetRange("Invoice No.", SalesInvoiceHeader."No.");
-        MONEIPayment.SetRange("Live Mode", true);
-        Assert.AreEqual(1, MONEIPayment.Count(), 'The live key must store exactly one live row.');
+        MNIPayment.SetRange("Invoice No.", SalesInvoiceHeader."No.");
+        MNIPayment.SetRange("Live Mode", true);
+        Assert.AreEqual(1, MNIPayment.Count(), 'The live key must store exactly one live row.');
     end;
 
     [Test]
@@ -489,21 +489,21 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure RenewOfUnknownPaymentFlagsRowAndCreatesLink()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: after a key change to another account, the old payment is unknown to MONEI and the invoice never gets a new link.
         Initialize();
         CreateFirstLink(SalesInvoiceHeader);
         SetExpiringSoon(FirstPaymentIdTok);
-        MONEIHttpMock.Enqueue(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, FirstPaymentIdTok), 'get-404');
+        MNIHttpMock.Enqueue(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, FirstPaymentIdTok), 'get-404');
         EnqueueCreate(SecondPaymentIdTok);
 
-        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MONEIPayments.GetLink(SalesInvoiceHeader), 'An unknown old payment must get a new link.');
+        Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), MNIPayments.GetLink(SalesInvoiceHeader), 'An unknown old payment must get a new link.');
 
         AssertRequests(FirstPaymentIdTok, 1, 0, 1);
-        FindRow(FirstPaymentIdTok, MONEIPayment);
-        Assert.AreEqual(MONEIPayment.Status::"Not Found", MONEIPayment.Status, 'The old row must be closed as Not Found.');
-        Assert.IsTrue(MONEIPayment."Needs Review", 'The merchant must check a payment that MONEI does not know.');
+        FindRow(FirstPaymentIdTok, MNIPayment);
+        Assert.AreEqual(MNIPayment.Status::"Not Found", MNIPayment.Status, 'The old row must be closed as Not Found.');
+        Assert.IsTrue(MNIPayment."Needs Review", 'The merchant must check a payment that MONEI does not know.');
     end;
 
     [Test]
@@ -511,18 +511,18 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure MalformedCreateAnswerStillRenders()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: printing aborts on a malformed MONEI answer.
         Initialize();
         CreatePostedSalesInvoice(SalesInvoiceHeader);
-        MONEIHttpMock.Enqueue(HttpRequestType::POST, CreateRouteTok, 'create-no-redirect');
+        MNIHttpMock.Enqueue(HttpRequestType::POST, CreateRouteTok, 'create-no-redirect');
 
         Assert.AreEqual('', RenderInvoice(SalesInvoiceHeader), 'An answer without a link must print no link.');
 
         AssertRequests(FirstPaymentIdTok, 0, 0, 1);
-        MONEIPayment.SetRange("Invoice No.", SalesInvoiceHeader."No.");
-        Assert.IsTrue(MONEIPayment.IsEmpty(), 'An answer without a link must store no row.');
+        MNIPayment.SetRange("Invoice No.", SalesInvoiceHeader."No.");
+        Assert.IsTrue(MNIPayment.IsEmpty(), 'An answer without a link must store no row.');
         Assert.AreEqual(1, NotificationCount, 'The user must be told why the invoice has no link.');
     end;
 
@@ -539,7 +539,7 @@ codeunit 70500902 "MONEI GetLink Tests"
         SetUnitPrice(SalesHeader, 150000);
         PostSalesInvoice(SalesHeader, SalesInvoiceHeader);
 
-        Assert.AreEqual('', MONEIPayments.GetLink(SalesInvoiceHeader), 'An invoice above EUR 100,000 must get no link.');
+        Assert.AreEqual('', MNIPayments.GetLink(SalesInvoiceHeader), 'An invoice above EUR 100,000 must get no link.');
 
         Assert.AreEqual(1, NotificationCount, 'The user must be told why the invoice has no link.');
         AssertNoMONEIRequest();
@@ -550,7 +550,7 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure DraftInvoiceGetsNoLink()
     var
         SalesHeader: Record "Sales Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: payments are made for drafts that may never be posted.
         Initialize();
@@ -562,8 +562,8 @@ codeunit 70500902 "MONEI GetLink Tests"
         LibraryReportDataset.RunReportAndLoad(Report::"Standard Sales - Draft Invoice", SalesHeader, '');
 
         Assert.AreEqual('', GetPrintedValue(LinkColumnTok), 'A draft invoice must print no link.');
-        MONEIPayment.SetRange("Invoice No.", SalesHeader."No.");
-        Assert.IsTrue(MONEIPayment.IsEmpty(), 'A draft invoice must store no row.');
+        MNIPayment.SetRange("Invoice No.", SalesHeader."No.");
+        Assert.IsTrue(MNIPayment.IsEmpty(), 'A draft invoice must store no row.');
         AssertNoMONEIRequest();
     end;
 
@@ -572,18 +572,18 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure MONEIDownStillRenders()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
         // Bug: invoices cannot print while MONEI is down.
         Initialize();
         CreatePostedSalesInvoice(SalesInvoiceHeader);
-        MONEIHttpMock.Enqueue(HttpRequestType::POST, CreateRouteTok, 'create-500');
+        MNIHttpMock.Enqueue(HttpRequestType::POST, CreateRouteTok, 'create-500');
 
         Assert.AreEqual('', RenderInvoice(SalesInvoiceHeader), 'A MONEI error must print no link.');
 
         AssertRequests(FirstPaymentIdTok, 0, 0, 1);
-        MONEIPayment.SetRange("Invoice No.", SalesInvoiceHeader."No.");
-        Assert.IsTrue(MONEIPayment.IsEmpty(), 'A MONEI error must store no row.');
+        MNIPayment.SetRange("Invoice No.", SalesInvoiceHeader."No.");
+        Assert.IsTrue(MNIPayment.IsEmpty(), 'A MONEI error must store no row.');
         Assert.AreEqual(1, NotificationCount, 'The user must be told why the invoice has no link.');
     end;
 
@@ -593,8 +593,8 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure ClerkCreatesLink()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
-        ControlPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
+        ControlPayment: Record "MNI Payment";
         Link: Text;
         ModifyError: Text;
         IsMockStartedHere: Boolean;
@@ -609,7 +609,7 @@ codeunit 70500902 "MONEI GetLink Tests"
         Commit();
 
         StartClerkPermissions(IsMockStartedHere);
-        Link := MONEIPayments.GetLink(SalesInvoiceHeader);
+        Link := MNIPayments.GetLink(SalesInvoiceHeader);
         Commit();
         // Negative control: the lowered set has no write on MONEI Payment outside GetLink.
         ControlPayment."Review Reason" := 'changed';
@@ -620,8 +620,8 @@ codeunit 70500902 "MONEI GetLink Tests"
         AssertRequests(FirstPaymentIdTok, 0, 0, 1);
         Assert.IsTrue(StrPos(ModifyError, 'MONEI Payment') > 0, StrSubstNo('A clerk must not modify MONEI Payment directly. Error: %1', ModifyError));
         Assert.AreEqual(StrSubstNo(LinkTok, FirstPaymentIdTok), Link, 'A clerk must get the link.');
-        FindRow(FirstPaymentIdTok, MONEIPayment);
-        Assert.AreEqual(SalesInvoiceHeader."No.", MONEIPayment."Invoice No.", 'The row must be inserted for a clerk.');
+        FindRow(FirstPaymentIdTok, MNIPayment);
+        Assert.AreEqual(SalesInvoiceHeader."No.", MNIPayment."Invoice No.", 'The row must be inserted for a clerk.');
     end;
 
     [Test]
@@ -629,7 +629,7 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure ClerkRenewsLink()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
         Link: Text;
         IsMockStartedHere: Boolean;
     begin
@@ -643,15 +643,15 @@ codeunit 70500902 "MONEI GetLink Tests"
         Commit();
 
         StartClerkPermissions(IsMockStartedHere);
-        Link := MONEIPayments.GetLink(SalesInvoiceHeader);
+        Link := MNIPayments.GetLink(SalesInvoiceHeader);
         Commit();
         StopClerkPermissions(IsMockStartedHere);
 
         AssertRequests(FirstPaymentIdTok, 1, 1, 1);
         Assert.AreEqual(StrSubstNo(LinkTok, SecondPaymentIdTok), Link, 'A clerk must get the renewed link.');
-        FindRow(FirstPaymentIdTok, MONEIPayment);
-        Assert.AreEqual(MONEIPayment.Status::Canceled, MONEIPayment.Status, 'The old row must be closed for a clerk.');
-        FindRow(SecondPaymentIdTok, MONEIPayment);
+        FindRow(FirstPaymentIdTok, MNIPayment);
+        Assert.AreEqual(MNIPayment.Status::Canceled, MNIPayment.Status, 'The old row must be closed for a clerk.');
+        FindRow(SecondPaymentIdTok, MNIPayment);
     end;
 
     [Test]
@@ -659,7 +659,7 @@ codeunit 70500902 "MONEI GetLink Tests"
     procedure ClerkReprintsPaidLink()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
         IsMockStartedHere: Boolean;
     begin
         // Bug: the paid-like path writes outside the inherent permission, so a reprint aborts for clerks.
@@ -670,35 +670,35 @@ codeunit 70500902 "MONEI GetLink Tests"
         Commit();
 
         StartClerkPermissions(IsMockStartedHere);
-        MONEIPayments.GetLink(SalesInvoiceHeader);
+        MNIPayments.GetLink(SalesInvoiceHeader);
         Commit();
         StopClerkPermissions(IsMockStartedHere);
 
         AssertRequests(FirstPaymentIdTok, 1, 0, 0);
-        FindRow(FirstPaymentIdTok, MONEIPayment);
-        Assert.AreEqual(MONEIPayment.Status::Succeeded, MONEIPayment.Status, 'The row must show the paid status for a clerk.');
-        MONEITestLibrary.AssertNearNowInDays(MONEIPayment."Next Check At", 0, 'Next Check At must be set for a clerk.');
+        FindRow(FirstPaymentIdTok, MNIPayment);
+        Assert.AreEqual(MNIPayment.Status::Succeeded, MNIPayment.Status, 'The row must show the paid status for a clerk.');
+        MNITestLibrary.AssertNearNowInDays(MNIPayment."Next Check At", 0, 'Next Check At must be set for a clerk.');
     end;
 
     local procedure Initialize()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         CompanyInformation: Record "Company Information";
         GeneralLedgerSetup: Record "General Ledger Setup";
     begin
-        MONEIHttpMock.Reset();
+        MNIHttpMock.Reset();
         NotificationCount := 0;
 
-        if not MONEISetup.Get() then begin
-            MONEISetup.Init();
-            MONEISetup.Insert();
+        if not MNISetup.Get() then begin
+            MNISetup.Init();
+            MNISetup.Insert();
         end;
-        MONEISetup.SetAPIKey(TestKeyTok);
+        MNISetup.SetAPIKey(TestKeyTok);
         // Set directly: these tests cover the links, not the checks of Enabled.
-        MONEISetup.Enabled := true;
-        MONEISetup."Always Include on Documents" := true;
-        MONEISetup."Link Grace Days" := 30;
-        MONEISetup.Modify();
+        MNISetup.Enabled := true;
+        MNISetup."Always Include on Documents" := true;
+        MNISetup."Link Grace Days" := 30;
+        MNISetup.Modify();
 
         if not IsInitialized then begin
             CompanyInformation.Get();
@@ -752,12 +752,12 @@ codeunit 70500902 "MONEI GetLink Tests"
     begin
         CreatePostedSalesInvoice(SalesInvoiceHeader);
         EnqueueCreate(FirstPaymentIdTok);
-        Link := MONEIPayments.GetLink(SalesInvoiceHeader);
+        Link := MNIPayments.GetLink(SalesInvoiceHeader);
         Assert.AreEqual(StrSubstNo(LinkTok, FirstPaymentIdTok), Link, 'Precondition: the first render must create the link.');
-        MONEIHttpMock.Reset();
+        MNIHttpMock.Reset();
     end;
 
-    local procedure CreateLinkDueOn(DueDate: Date; var MONEIPayment: Record "MONEI Payment")
+    local procedure CreateLinkDueOn(DueDate: Date; var MNIPayment: Record "MNI Payment")
     var
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
@@ -768,10 +768,10 @@ codeunit 70500902 "MONEI GetLink Tests"
         PostSalesInvoice(SalesHeader, SalesInvoiceHeader);
         EnqueueCreate(FirstPaymentIdTok);
 
-        MONEIPayments.GetLink(SalesInvoiceHeader);
+        MNIPayments.GetLink(SalesInvoiceHeader);
 
         AssertRequests(FirstPaymentIdTok, 0, 0, 1);
-        FindRow(FirstPaymentIdTok, MONEIPayment);
+        FindRow(FirstPaymentIdTok, MNIPayment);
     end;
 
     local procedure SetUnitPrice(SalesHeader: Record "Sales Header"; UnitPrice: Decimal)
@@ -787,62 +787,62 @@ codeunit 70500902 "MONEI GetLink Tests"
 
     local procedure SetExpiringSoon(PaymentId: Text)
     var
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
-        FindRow(PaymentId, MONEIPayment);
-        MONEIPayment."Expires At" := CurrentDateTime() + 3600000;
-        MONEIPayment.Modify();
+        FindRow(PaymentId, MNIPayment);
+        MNIPayment."Expires At" := CurrentDateTime() + 3600000;
+        MNIPayment.Modify();
     end;
 
     // Stands in for Sync, which closes rows from Task 6 on.
-    local procedure SetRowStatus(PaymentId: Text; NewStatus: Enum "MONEI Payment Status")
+    local procedure SetRowStatus(PaymentId: Text; NewStatus: Enum "MNI Payment Status")
     var
-        MONEIPayment: Record "MONEI Payment";
+        MNIPayment: Record "MNI Payment";
     begin
-        FindRow(PaymentId, MONEIPayment);
-        MONEIPayment.Status := NewStatus;
-        MONEIPayment.Modify();
+        FindRow(PaymentId, MNIPayment);
+        MNIPayment.Status := NewStatus;
+        MNIPayment.Modify();
     end;
 
-    local procedure FindRow(PaymentId: Text; var MONEIPayment: Record "MONEI Payment")
+    local procedure FindRow(PaymentId: Text; var MNIPayment: Record "MNI Payment")
     begin
-        MONEIPayment.Reset();
-        MONEIPayment.SetRange("Payment Id", PaymentId);
-        Assert.IsTrue(MONEIPayment.FindLast(), StrSubstNo('No MONEI Payment row for payment %1.', PaymentId));
+        MNIPayment.Reset();
+        MNIPayment.SetRange("Payment Id", PaymentId);
+        Assert.IsTrue(MNIPayment.FindLast(), StrSubstNo('No MONEI Payment row for payment %1.', PaymentId));
     end;
 
     local procedure EnqueueCreate(PaymentId: Text)
     begin
-        MONEIHttpMock.EnqueuePayment(HttpRequestType::POST, CreateRouteTok, 'create', PaymentId, FixtureOrderIdTok, 110, 'PENDING');
+        MNIHttpMock.EnqueuePayment(HttpRequestType::POST, CreateRouteTok, 'create', PaymentId, FixtureOrderIdTok, 110, 'PENDING');
     end;
 
     local procedure EnqueueGet(PaymentId: Text; FixtureName: Text; Status: Text)
     begin
-        MONEIHttpMock.EnqueuePayment(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, PaymentId), FixtureName, PaymentId, FixtureOrderIdTok, 110, Status);
+        MNIHttpMock.EnqueuePayment(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, PaymentId), FixtureName, PaymentId, FixtureOrderIdTok, 110, Status);
     end;
 
     local procedure EnqueueCancelled(PaymentId: Text)
     begin
-        MONEIHttpMock.EnqueuePayment(HttpRequestType::POST, StrSubstNo(CancelRouteTok, PaymentId), 'cancel-200', PaymentId, FixtureOrderIdTok, 110, 'CANCELED');
+        MNIHttpMock.EnqueuePayment(HttpRequestType::POST, StrSubstNo(CancelRouteTok, PaymentId), 'cancel-200', PaymentId, FixtureOrderIdTok, 110, 'CANCELED');
     end;
 
     local procedure AssertRequests(PaymentId: Text; Gets: Integer; Cancels: Integer; Creates: Integer)
     begin
-        Assert.AreEqual(Gets, MONEIHttpMock.RequestCount(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, PaymentId)), 'GET requests for the old payment.');
-        Assert.AreEqual(Cancels, MONEIHttpMock.RequestCount(HttpRequestType::POST, StrSubstNo(CancelRouteTok, PaymentId)), 'Cancel requests for the old payment.');
-        Assert.AreEqual(Creates, MONEIHttpMock.RequestCount(HttpRequestType::POST, CreateRouteTok), 'Create requests.');
-        Assert.AreEqual(0, MONEIHttpMock.UnmatchedCount(), 'Requests with no queued answer.');
+        Assert.AreEqual(Gets, MNIHttpMock.RequestCount(HttpRequestType::GET, StrSubstNo(PaymentRouteTok, PaymentId)), 'GET requests for the old payment.');
+        Assert.AreEqual(Cancels, MNIHttpMock.RequestCount(HttpRequestType::POST, StrSubstNo(CancelRouteTok, PaymentId)), 'Cancel requests for the old payment.');
+        Assert.AreEqual(Creates, MNIHttpMock.RequestCount(HttpRequestType::POST, CreateRouteTok), 'Create requests.');
+        Assert.AreEqual(0, MNIHttpMock.UnmatchedCount(), 'Requests with no queued answer.');
     end;
 
     local procedure AssertNoMONEIRequest()
     var
-        MONEIAPIClient: Codeunit "MONEI API Client";
+        MNIAPIClient: Codeunit "MNI API Client";
         Response: JsonObject;
     begin
         // Nothing is queued, so any request would count as unmatched.
-        Assert.AreEqual(0, MONEIHttpMock.UnmatchedCount(), 'No request to MONEI was expected.');
+        Assert.AreEqual(0, MNIHttpMock.UnmatchedCount(), 'No request to MONEI was expected.');
         // The listed handler must run once, so the count above is measured by a live handler.
-        MONEIAPIClient.GetPayment('control', Response);
+        MNIAPIClient.GetPayment('control', Response);
     end;
 
     local procedure RenderInvoice(SalesInvoiceHeader: Record "Sales Invoice Header"): Text
@@ -886,7 +886,7 @@ codeunit 70500902 "MONEI GetLink Tests"
     [HttpClientHandler]
     procedure HttpHandler(Request: TestHttpRequestMessage; var Response: TestHttpResponseMessage): Boolean
     begin
-        exit(MONEIHttpMock.HandleRequest(Request, Response));
+        exit(MNIHttpMock.HandleRequest(Request, Response));
     end;
 
     [SendNotificationHandler]

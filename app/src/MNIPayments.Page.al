@@ -1,10 +1,10 @@
 namespace MONEI.Payments;
 
-page 70500001 "MONEI Payments"
+page 70500001 "MNI Payments"
 {
     Caption = 'MONEI Payments';
     PageType = List;
-    SourceTable = "MONEI Payment";
+    SourceTable = "MNI Payment";
     SourceTableView = sorting("Entry No.") order(descending);
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -99,9 +99,9 @@ page 70500001 "MONEI Payments"
 
                 trigger OnAction()
                 var
-                    MONEISyncJob: Codeunit "MONEI Sync Job";
+                    MNISyncJob: Codeunit "MNI Sync Job";
                 begin
-                    MONEISyncJob.CheckNow();
+                    MNISyncJob.CheckNow();
                     CurrPage.Update(false);
                 end;
             }
@@ -113,14 +113,14 @@ page 70500001 "MONEI Payments"
 
                 trigger OnAction()
                 var
-                    MONEIPayment: Record "MONEI Payment";
+                    MNIPayment: Record "MNI Payment";
                 begin
-                    CurrPage.SetSelectionFilter(MONEIPayment);
-                    MONEIPayment.SetRange("Needs Review", true);
-                    if MONEIPayment.FindSet() then
+                    CurrPage.SetSelectionFilter(MNIPayment);
+                    MNIPayment.SetRange("Needs Review", true);
+                    if MNIPayment.FindSet() then
                         repeat
-                            MONEIPayment.ClearReview();
-                        until MONEIPayment.Next() = 0;
+                            MNIPayment.ClearReview();
+                        until MNIPayment.Next() = 0;
                     CurrPage.Update(false);
                 end;
             }

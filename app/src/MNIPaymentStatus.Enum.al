@@ -1,6 +1,6 @@
 namespace MONEI.Payments;
 
-enum 70500000 "MONEI Payment Status"
+enum 70500000 "MNI Payment Status"
 {
     Caption = 'MONEI Payment Status';
     Extensible = false;

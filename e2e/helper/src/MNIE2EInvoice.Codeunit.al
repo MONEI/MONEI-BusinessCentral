@@ -11,7 +11,7 @@ using Microsoft.Sales.Posting;
 /// so a posting error comes back as text. It copies the customer posting groups and the item from a posted
 /// CRONUS demo invoice, because that combination is known to post.
 /// </summary>
-codeunit 70500961 "MONEI E2E Invoice"
+codeunit 70500961 "MNI E2E Invoice"
 {
     var
         AmountInclVAT: Decimal;

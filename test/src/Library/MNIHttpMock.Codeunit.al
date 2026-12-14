@@ -5,7 +5,7 @@ namespace MONEI.Payments.Tests;
 /// Each test codeunit forwards its [HttpClientHandler] procedure to HandleRequest.
 /// The handler cannot see request headers or bodies, so tests assert on routes and counts here, and on what the app stored.
 /// </summary>
-codeunit 70500950 "MONEI Http Mock"
+codeunit 70500950 "MNI Http Mock"
 {
     var
         RouteKeys: List of [Text];

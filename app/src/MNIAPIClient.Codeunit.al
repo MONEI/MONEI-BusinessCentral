@@ -5,7 +5,7 @@ using System.Environment;
 /// <summary>
 /// Calls the MONEI payments API. Returns the HTTP status code and the response JSON; raises an error only when no response arrives.
 /// </summary>
-codeunit 70500004 "MONEI API Client"
+codeunit 70500004 "MNI API Client"
 {
     Access = Internal;
 

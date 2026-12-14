@@ -12,7 +12,7 @@ Playwright drives the Business Central web client in a BcContainerHelper contain
 4. Creates container `bce2e` with the latest sandbox artifact for country `es` (the same as AL-Go) and `UserPassword` authentication. The admin password is random per run and masked.
 5. Compiles and publishes the app and `e2e/helper` in the container.
 6. Starts smtp4dev inside the container (`docker exec -d`; the workspace is mounted as `c:\sources`): SMTP on `localhost:2525`, API on `http://bce2e:5000` for the runner. It runs in the container because the container cannot reach the runner host (TCP to the NAT gateway `172.28.0.1:2525` timed out, firewall rule or not).
-7. Runs codeunit `MONEI E2E Helper`.`Configure` with `Invoke-NavContainerCodeunit`: it allows HttpClient requests for MONEI Payments, adds a default SMTP account that points to smtp4dev, creates the `MONEIE2E` clearing bank account, number series and payment method, sets a Company Information bank name (without one, every render asks about missing payment information), turns off teaching tips and renders one invoice PDF (the first render in a new container took over 2 minutes in the web client).
+7. Runs codeunit `MNI E2E Helper`.`Configure` with `Invoke-NavContainerCodeunit`: it allows HttpClient requests for MONEI Payments, adds a default SMTP account that points to smtp4dev, creates the `MONEIE2E` clearing bank account, number series and payment method, sets a Company Information bank name (without one, every render asks about missing payment information), turns off teaching tips and renders one invoice PDF (the first render in a new container took over 2 minutes in the web client).
 8. Runs `npx playwright test` with `MONEI_TEST_API_KEY` and a random scan canary.
 9. Scans the report, the test results and the diagnostics for the API key (`scripts/scan-artifacts.ts`, which also opens the zip inside the HTML report). It fails when it finds the key, or when it cannot find the canary (then it did not read the report). Only a passed scan uploads the files.
 
@@ -48,9 +48,9 @@ The scan cannot read pixels. Look at each PNG before you add it to the docs repo
 `e2e/helper` is published only into the e2e container, never shipped:
 
 - `Configure(SmtpServer)`: the setup above. The SMTP connector's account table is internal, so the helper writes it through `RecordRef`.
-- Page `MONEI E2E Helper` (70500960):
+- Page `MNI E2E Helper` (70500960):
   - "Create Posted Invoice" posts an invoice of "Amount in Cents" (VAT included) to a new ES customer with "Customer Email" and MONEI as its payment service, dated today;
-  - "Read Invoice State" writes the invoice's MONEI Payment rows and customer ledger entries as JSON (table "MONEI Payment" is internal, so it reads it through `RecordRef`).
+  - "Read Invoice State" writes the invoice's MONEI Payment rows and customer ledger entries as JSON (table "MNI Payment" is internal, so it reads it through `RecordRef`).
 
   Each action writes "Last Result"; a dialog instead fails the spec with its text.
 
@@ -65,7 +65,7 @@ Environment: `BC_URL`, `BC_USER`, `BC_PASSWORD`, `BC_COMPANY`, optional `BC_TENA
 
 ## AL test fixtures
 
-`scripts/capture-fixtures.ts` captures the MONEI responses in `test/fixtures`, which the AL tests replay through `MONEI Http Mock`. Run it by hand from the repo root, after `npm ci` here, with the key in `e2e/.env`: `node e2e/scripts/capture-fixtures.ts` (Node 22.18 or later). It creates 4 test payments and pays two of them on the hosted page with Playwright (3DS simulator: Complete, then Fail).
+`scripts/capture-fixtures.ts` captures the MONEI responses in `test/fixtures`, which the AL tests replay through `MNI Http Mock`. Run it by hand from the repo root, after `npm ci` here, with the key in `e2e/.env`: `node e2e/scripts/capture-fixtures.ts` (Node 22.18 or later). It creates 4 test payments and pays two of them on the hosted page with Playwright (3DS simulator: Complete, then Fail).
 
 Each file is `{"source", "status", "body"}`. `source.kind` is `captured` or `derived` (statuses MONEI cannot produce on demand, edited from a capture). The script replaces the account ID, IP addresses, the key tail and fingerprints; raw responses stay in the OS temp folder.
 

@@ -10,7 +10,7 @@
     "test"
   ],
   "appSourceCopMandatoryAffixes": [
-    "MONEI"
+    "MNI"
   ],
   "enableAppSourceCop": true,
   "enableCodeCop": true,

@@ -5,7 +5,7 @@ using Microsoft.Foundation.NoSeries;
 using MONEI.Payments;
 using System.TestLibraries.Utilities;
 
-codeunit 70500900 "MONEI Setup Tests"
+codeunit 70500900 "MNI Setup Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;
@@ -17,14 +17,14 @@ codeunit 70500900 "MONEI Setup Tests"
     [Test]
     procedure EnableWithoutKeyFails()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
     begin
         // Bug: links are attempted with no credentials.
-        ResetSetup(MONEISetup);
-        SetReadyToEnable(MONEISetup);
-        MONEISetup.ClearAPIKey();
+        ResetSetup(MNISetup);
+        SetReadyToEnable(MNISetup);
+        MNISetup.ClearAPIKey();
 
-        asserterror MONEISetup.Validate(Enabled, true);
+        asserterror MNISetup.Validate(Enabled, true);
 
         Assert.ExpectedError('Set the MONEI API key before you enable MONEI.');
     end;
@@ -32,19 +32,19 @@ codeunit 70500900 "MONEI Setup Tests"
     [Test]
     procedure UnknownKeyPrefixIsRefusedAndLiveKeySetsLiveMode()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
     begin
         // Bug: the mode derivation falls back to test, and live rows are never polled.
-        ResetSetup(MONEISetup);
+        ResetSetup(MNISetup);
 
-        MONEISetup.SetAPIKey('  mk_live_0123456789abcdef  ');
+        MNISetup.SetAPIKey('  mk_live_0123456789abcdef  ');
 
-        MONEISetup.Get();
-        Assert.IsTrue(MONEISetup."Key Live Mode", 'An mk_live_ key must set Key Live Mode.');
-        Assert.IsTrue(MONEISetup.HasAPIKey(), 'The live key must be stored.');
+        MNISetup.Get();
+        Assert.IsTrue(MNISetup."Key Live Mode", 'An mk_live_ key must set Key Live Mode.');
+        Assert.IsTrue(MNISetup.HasAPIKey(), 'The live key must be stored.');
 
         // asserterror rolls back the transaction, so it comes last.
-        asserterror MONEISetup.SetAPIKey('sk_live_0123456789abcdef');
+        asserterror MNISetup.SetAPIKey('sk_live_0123456789abcdef');
 
         Assert.ExpectedError('The API key is not valid.');
     end;
@@ -52,15 +52,15 @@ codeunit 70500900 "MONEI Setup Tests"
     [Test]
     procedure EnableWithoutPaymentNosFails()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
     begin
         // Bug: receipt posting fails on every sync.
-        ResetSetup(MONEISetup);
-        SetReadyToEnable(MONEISetup);
-        MONEISetup."Payment Nos." := '';
-        MONEISetup.Modify();
+        ResetSetup(MNISetup);
+        SetReadyToEnable(MNISetup);
+        MNISetup."Payment Nos." := '';
+        MNISetup.Modify();
 
-        asserterror MONEISetup.Validate(Enabled, true);
+        asserterror MNISetup.Validate(Enabled, true);
 
         Assert.ExpectedError('Select the payment number series before you enable MONEI.');
     end;
@@ -68,15 +68,15 @@ codeunit 70500900 "MONEI Setup Tests"
     [Test]
     procedure EnableWithMissingBankAccountFails()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
     begin
         // Bug: MONEI is enabled with a clearing bank account that does not exist, and every receipt fails at posting.
-        ResetSetup(MONEISetup);
-        SetReadyToEnable(MONEISetup);
-        MONEISetup."Clearing Account No." := 'MONEINONE';
-        MONEISetup.Modify();
+        ResetSetup(MNISetup);
+        SetReadyToEnable(MNISetup);
+        MNISetup."Clearing Account No." := 'MONEINONE';
+        MNISetup.Modify();
 
-        asserterror MONEISetup.Validate(Enabled, true);
+        asserterror MNISetup.Validate(Enabled, true);
 
         Assert.ExpectedError('Select a clearing account that exists before you enable MONEI.');
     end;
@@ -84,15 +84,15 @@ codeunit 70500900 "MONEI Setup Tests"
     [Test]
     procedure EnableWithBlankGLAccountFails()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
     begin
         // Bug: MONEI is enabled with no clearing G/L account, and every receipt fails at posting.
-        ResetSetup(MONEISetup);
-        SetReadyToEnable(MONEISetup);
-        MONEISetup.Validate("Clearing Account Type", MONEISetup."Clearing Account Type"::"G/L Account");
-        MONEISetup.Modify();
+        ResetSetup(MNISetup);
+        SetReadyToEnable(MNISetup);
+        MNISetup.Validate("Clearing Account Type", MNISetup."Clearing Account Type"::"G/L Account");
+        MNISetup.Modify();
 
-        asserterror MONEISetup.Validate(Enabled, true);
+        asserterror MNISetup.Validate(Enabled, true);
 
         Assert.ExpectedError('Select a clearing account that exists before you enable MONEI.');
     end;
@@ -100,19 +100,19 @@ codeunit 70500900 "MONEI Setup Tests"
     [Test]
     procedure KeyIsNotStoredInAnyTableField()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
         SetupRecordRef: RecordRef;
         SetupFieldRef: FieldRef;
         FieldIndex: Integer;
     begin
         // Bug: the key is exported with the company data.
-        ResetSetup(MONEISetup);
+        ResetSetup(MNISetup);
 
-        MONEISetup.SetAPIKey(TestKeyTok);
+        MNISetup.SetAPIKey(TestKeyTok);
 
-        Assert.IsTrue(MONEISetup.HasAPIKey(), 'The key must be stored in isolated storage.');
-        MONEISetup.Get();
-        SetupRecordRef.GetTable(MONEISetup);
+        Assert.IsTrue(MNISetup.HasAPIKey(), 'The key must be stored in isolated storage.');
+        MNISetup.Get();
+        SetupRecordRef.GetTable(MNISetup);
         for FieldIndex := 1 to SetupRecordRef.FieldCount() do begin
             SetupFieldRef := SetupRecordRef.FieldIndex(FieldIndex);
             Assert.AreEqual(0, StrPos(Format(SetupFieldRef.Value()), TestKeyTok), StrSubstNo('Field %1 holds the API key.', SetupFieldRef.Name()));
@@ -122,32 +122,32 @@ codeunit 70500900 "MONEI Setup Tests"
     [Test]
     procedure EnvironmentCopyCleanupDisablesAndDeletesKey()
     var
-        MONEISetup: Record "MONEI Setup";
+        MNISetup: Record "MNI Setup";
     begin
         // Bug: a sandbox copy of production cancels and creates live MONEI payments.
         // The Environment Cleanup event is internal to the System Application, so the test calls
         // the procedure that the OnClearCompanyConfig subscriber runs.
-        ResetSetup(MONEISetup);
-        SetReadyToEnable(MONEISetup);
-        MONEISetup.Validate(Enabled, true);
-        MONEISetup.Modify();
+        ResetSetup(MNISetup);
+        SetReadyToEnable(MNISetup);
+        MNISetup.Validate(Enabled, true);
+        MNISetup.Modify();
 
-        MONEISetup.ClearForEnvironmentCopy();
+        MNISetup.ClearForEnvironmentCopy();
 
-        MONEISetup.Get();
-        Assert.IsFalse(MONEISetup.Enabled, 'Enabled must be false after the environment-copy cleanup.');
-        Assert.IsFalse(MONEISetup.HasAPIKey(), 'The API key must be deleted by the environment-copy cleanup.');
+        MNISetup.Get();
+        Assert.IsFalse(MNISetup.Enabled, 'Enabled must be false after the environment-copy cleanup.');
+        Assert.IsFalse(MNISetup.HasAPIKey(), 'The API key must be deleted by the environment-copy cleanup.');
     end;
 
-    local procedure ResetSetup(var MONEISetup: Record "MONEI Setup")
+    local procedure ResetSetup(var MNISetup: Record "MNI Setup")
     begin
-        MONEISetup.DeleteAll();
-        MONEISetup.Init();
-        MONEISetup.Insert();
-        MONEISetup.ClearAPIKey();
+        MNISetup.DeleteAll();
+        MNISetup.Init();
+        MNISetup.Insert();
+        MNISetup.ClearAPIKey();
     end;
 
-    local procedure SetReadyToEnable(var MONEISetup: Record "MONEI Setup")
+    local procedure SetReadyToEnable(var MNISetup: Record "MNI Setup")
     var
         BankAccount: Record "Bank Account";
         NoSeries: Record "No. Series";
@@ -163,10 +163,10 @@ codeunit 70500900 "MONEI Setup Tests"
             NoSeries.Insert();
         end;
 
-        MONEISetup.SetAPIKey(TestKeyTok);
-        MONEISetup."Clearing Account Type" := MONEISetup."Clearing Account Type"::"Bank Account";
-        MONEISetup."Clearing Account No." := BankAccount."No.";
-        MONEISetup."Payment Nos." := NoSeries.Code;
-        MONEISetup.Modify();
+        MNISetup.SetAPIKey(TestKeyTok);
+        MNISetup."Clearing Account Type" := MNISetup."Clearing Account Type"::"Bank Account";
+        MNISetup."Clearing Account No." := BankAccount."No.";
+        MNISetup."Payment Nos." := NoSeries.Code;
+        MNISetup.Modify();
     end;
 }

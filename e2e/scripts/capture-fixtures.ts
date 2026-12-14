@@ -1,4 +1,4 @@
-// Captures the MONEI API responses that the AL tests replay through `MONEI Http Mock`.
+// Captures the MONEI API responses that the AL tests replay through `MNI Http Mock`.
 //
 // Run by hand from the repo root, with the test key in e2e/.env (MONEI_TEST_API_KEY=...):
 //   node e2e/scripts/capture-fixtures.ts

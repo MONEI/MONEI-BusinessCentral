@@ -12,10 +12,10 @@ MONEI is a **payment service** in BC's own Payment Services framework, the same 
 
 ```
 Posted sales invoice ── print / preview / email / post and send ──▶ Standard Sales - Invoice report
-   └─ payment-service hook ─▶ MONEI Payments.GetLink ─▶ reuse the open link, or create one (POST /v1/payments)
+   └─ payment-service hook ─▶ MNI Payments.GetLink ─▶ reuse the open link, or create one (POST /v1/payments)
    ◀── "Pay with MONEI" link on the PDF and in the email body
 Customer pays on the MONEI hosted payment page
-Job queue (every 5 min) or "Check Now" ─▶ MONEI Payments.Sync ─▶ GET /v1/payments/{id}
+Job queue (every 5 min) or "Check Now" ─▶ MNI Payments.Sync ─▶ GET /v1/payments/{id}
    paid ─▶ post the customer payment against the clearing account, applied to the invoice
 ```
 
@@ -107,7 +107,7 @@ Also check these:
 - An environment copy (for example production to sandbox) deletes the API key and turns off **Enabled**, so a copy never calls MONEI with the live key.
 - **Do not delete MONEI on the Payment Services page.** The delete removes the MONEI Setup record, and with it the API key. Polling stops, so links that you already sent are no longer checked and their receipts are not posted.
 
-Permission sets: **MONEI Payments - User** (`MONEI User`) for the people who print, send and check invoices. **MONEI Payments - Admin** (`MONEI Admin`) adds edit rights on the setup. No user needs SUPER.
+Permission sets: **MONEI Payments - User** (`MNI User`) for the people who print, send and check invoices. **MONEI Payments - Admin** (`MNI Admin`) adds edit rights on the setup. No user needs SUPER.
 
 The MONEI permission sets give no posting rights. The receipt posts a general journal line as the user who runs **Check Now**, or as the user who owns the job queue entry. That user also needs journal posting rights, for example **D365 Journals, Post**. Without them, the receipt fails and the row gets "The receipt could not be posted".
 
@@ -126,7 +126,7 @@ The MONEI permission sets give no posting rights. The receipt posts a general jo
 - **Polling load:** about 24 MONEI requests per open link per day after day 7, and about 288 per day before.
 - **Not covered by tests:**
   - the split of the customer email on `;` and `,`, the fallback of the billing country to Company Information, and the payment description in the invoice language. The AL HTTP mock cannot see the request body, and the e2e uses only a customer with a country and no language code;
-  - the re-checks under the row lock in phase 1 (`MONEI Sync Status`) and in `FlagPostingError`, and the job's guard against a row lock that times out. A test runs in one session, so nothing can change the row between the request and the lock. They are checked by reading the code;
+  - the re-checks under the row lock in phase 1 (`MNI Sync Status`) and in `FlagPostingError`, and the job's guard against a row lock that times out. A test runs in one session, so nothing can change the row between the request and the lock. They are checked by reading the code;
   - the test-mode rule in an online production environment. The test container is not SaaS, so it always takes the sandbox branch.
 - **General Ledger Setup "Journal Templ. Name Mandatory"** is not handled. When it is on, posting fails and the row shows the error in Last Error.
 
@@ -145,15 +145,15 @@ Objects:
 
 | Object | Purpose |
 | --- | --- |
-| Codeunit `MONEI Payments` | The module: `GetLink(SalesInvoiceHeader)` and `Sync(MONEIPayment)`. Its `OnRun` runs `Sync`, so the job catches the errors of one row. Its other procedures without `local` are shared with the two step codeunits and are not part of the interface |
-| Codeunits `MONEI Sync Status`, `MONEI Post Receipt` | The two steps of `Sync` |
-| Codeunit `MONEI API Client` | `POST /payments`, `GET /payments/{id}`, `POST /payments/{id}/cancel` |
-| Codeunit `MONEI Payment Service Mgt.` | Payment Services registration and the report hook |
-| Codeunit `MONEI Sync Job` | Job queue entry, Check Now, Schedule Sync |
-| Table/Page `MONEI Setup` | Setup. The API key is in isolated storage, not in a field |
-| Table/Page `MONEI Payment(s)` | One row per link, views Open and Needs Review |
-| Codeunits `MONEI Install`, `MONEI Setup Subscribers` | Setup record at install, Manual Setup entry, environment-copy cleanup |
-| Permission sets `MONEI Admin`, `MONEI User` | |
+| Codeunit `MNI Payments` | The module: `GetLink(SalesInvoiceHeader)` and `Sync(MNIPayment)`. Its `OnRun` runs `Sync`, so the job catches the errors of one row. Its other procedures without `local` are shared with the two step codeunits and are not part of the interface |
+| Codeunits `MNI Sync Status`, `MNI Post Receipt` | The two steps of `Sync` |
+| Codeunit `MNI API Client` | `POST /payments`, `GET /payments/{id}`, `POST /payments/{id}/cancel` |
+| Codeunit `MNI Payment Service Mgt.` | Payment Services registration and the report hook |
+| Codeunit `MNI Sync Job` | Job queue entry, Check Now, Schedule Sync |
+| Table/Page `MNI Setup` | Setup. The API key is in isolated storage, not in a field |
+| Table/Page `MNI Payment(s)` | One row per link, views Open and Needs Review |
+| Codeunits `MNI Install`, `MNI Setup Subscribers` | Setup record at install, Manual Setup entry, environment-copy cleanup |
+| Permission sets `MNI Admin`, `MNI User` | |
 
 ## Build and test
 
@@ -162,7 +162,7 @@ This repo uses [AL-Go for GitHub](https://github.com/microsoft/AL-Go). Do not ed
 - **CI/CD** runs on each push to `main`, `release/*` and `feature/*`, except a push that changes only `*.md` files. It builds the app and the test app in a BC container (country `es`) with AppSourceCop, CodeCop and UICop, and runs all AL tests. **Pull Request Build** does the same for each PR to `main`.
 - **e2e** (`.github/workflows/e2e.yml`) runs on each PR from this repo, not from forks or Dependabot. It needs the repo secret `MONEI_TEST_API_KEY`. See [e2e/README.md](e2e/README.md).
 - **commitlint** checks the PR commits against conventional commits.
-- The AL tests use `TestHttpRequestPolicy = BlockOutboundRequests`. Each test codeunit forwards its `[HttpClientHandler]` to the library `MONEI Http Mock`, which replays the fixtures in `test/fixtures`.
+- The AL tests use `TestHttpRequestPolicy = BlockOutboundRequests`. Each test codeunit forwards its `[HttpClientHandler]` to the library `MNI Http Mock`, which replays the fixtures in `test/fixtures`.
 
 To develop locally, use the AL Language extension in VS Code with `al.code-workspace`, or AL-Go's "Create Online Development Environment" workflow.
 
@@ -193,7 +193,7 @@ Run AL-Go's **Create Release** workflow from `main`. The version comes from `app
 
 Before the AppSource submission:
 
-- [ ] The affix and the object range from Microsoft replace the placeholders `MONEI` and 70500000–70500099.
+- [ ] The object range from Microsoft replaces the placeholder 70500000–70500099.
 - [ ] AL-Go `trustedSigning` (Azure Artifact Signing) is set, and `doNotSignApps` is removed.
 - [ ] The help page `https://docs.monei.com/accounting/business-central` (`help` and `contextSensitiveHelpUrl` in `app/app.json`) answers 200.
 - [ ] `docs/manual-check.md` passed in the online sandbox.
